@@ -500,6 +500,10 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
             "order": 2,
             "parameters": [
               {
+                "accession": "MS:1000530",
+                "name": "file format conversion"
+              },
+              {
                 "accession": "MS:1001885",
                 "name": "command-line parameters",
                 "value": "-p -c -y -z -u small.mzML -o small.chunked.mzpeak"

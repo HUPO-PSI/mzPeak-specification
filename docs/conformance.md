@@ -28,7 +28,7 @@ A conformant archive [MUST]{class="must-chip"}:
    array-index `prefix`.
 - Satisfy the [semantic invariants](#validation).
 
-Additional members and metadata keys are permitted and [MUST NOT]{class="must-not-chip"} cause rejection.
+Every member other than `mzpeak_index.json` [MUST]{class="must-chip"} be listed in `files` (see [Index file](archive/index-file.md)). Additional metadata keys are permitted. Readers [MUST NOT]{class="must-not-chip"} reject an archive because it contains unlisted members or unknown metadata keys.
 
 ## Conformant writer
 

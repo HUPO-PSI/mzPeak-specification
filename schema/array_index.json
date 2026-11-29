@@ -113,7 +113,7 @@
             },
             "data_processing_id": {
                 "type": ["string", "null"],
-                "description": "The identifier of a data processing method that governs this array. If not specified, assumed to be the default data processing method for this run.",
+                "description": "The identifier of a data processing method that governs this array. If null or absent, the entry's `data_processing_id` in the primary metadata table applies, and if that is also null or absent, the run's `default_data_processing_id`.",
                 "default": null
             },
             "transform": {

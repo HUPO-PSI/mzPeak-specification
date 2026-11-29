@@ -1,6 +1,6 @@
 ## Use cases
 
-The data processing section is meant to describe a data processing pipeline, assigning one or more [MS:1000452|data transformations](http://purl.obolibrary.org/obo/MS_1000452) actions to each step associated with a particular piece of software, with additional user-defined parameters if necessary. Data processing pipelines may combine steps that do different things, which are only important in certain contexts.
+The data processing section is meant to describe a data processing pipeline, assigning one or more [MS:1000452|data transformation](http://purl.obolibrary.org/obo/MS_1000452) actions to each step associated with a particular piece of software, with additional user-defined parameters if necessary. Data processing pipelines may combine steps that do different things, which are only important in certain contexts.
 
 ??? example "An example pipeline with two stages"
     ```json

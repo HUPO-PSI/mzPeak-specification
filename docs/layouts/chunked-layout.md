@@ -295,8 +295,8 @@ optional group <array_name>_grid {
 
 The `grid_type` column in the group is a string that contains the CV term CURIE for the model type deriving
 from `MS:1003822|grid coordinate interpolation`, telling the reader how to use the other columns.  Currently,
-there are two "open" grid model types, [`MS:1003824|linear grid interpolation`](http://purl.obolibrary.org/obo/MS_1003824)
-which uses a scaled simple least squares model and [`MS:1003825|square root grid interpolation`](http://purl.obolibrary.org/obo/MS_1003825)
+there are two "open" grid model types, [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824)
+which uses a scaled simple least squares model and [`MS:1003825|square root grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003825)
 which does the same, but using the square root of real coordinates. The latter is a better theoretical fit for
 time-of-flight mass analyzers, though it often lacks essential parameters from the hardware to be as accurate as
 vendor proprietary models. There are provisions for adding vendor models or approximations of them to the
@@ -341,7 +341,7 @@ prediction` while still being smaller.
 
 ??? example "A worked example"
 
-    The equations for [`MS:1003824|linear grid interpolation`](http://purl.obolibrary.org/obo/MS_1003824) are given
+    The equations for [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824) are given
     with coefficients intercept $a$, slope $b$ and scale $s$:
 
     *from index*: $f(i) = (a + b × i)×(1/s)$
@@ -378,7 +378,7 @@ prediction` while still being smaller.
     the *from index* equation, $(95.0 + 2190583200×3.75e-7)×(1/1)$. Conversely, the *to index* equation, $(916.4687×1 - 95.0)/3.75e-7$
     translates to the floating point number `2190583200.0` and truncates to the integer `2190583200`, reversing the transformation.
 
-    The model [`MS:1003824|linear grid interpolation`](http://purl.obolibrary.org/obo/MS_1003824) can be learned from the raw
+    The model [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824) can be learned from the raw
     data directly using simple linear regression:
 
     ```python

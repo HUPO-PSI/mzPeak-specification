@@ -4,7 +4,7 @@ The JSON format of instrument configurations used to acquire a mass spectrometry
 
 ## Use cases
 
-This describes which components are engaged for a particular scan configuration. This includes the inlet and ion source which may be configured independently of the mass analyzer. This is also the place to note the [MS:1000031|instrument model](http://purl.obolibrary.org/obo/MS_1000031), [MS:1000529|serial number](http://purl.obolibrary.org/obo/MS_1000529) and any [MS:1000032|customization](http://purl.obolibrary.org/obo/MS_1000032) done to the hardware.
+This describes which components are engaged for a particular scan configuration. This includes the inlet and ion source which may be configured independently of the mass analyzer. This is also the place to note the [MS:1000031|instrument model](http://purl.obolibrary.org/obo/MS_1000031), [MS:1000529|instrument serial number](http://purl.obolibrary.org/obo/MS_1000529) and any [MS:1000032|customization](http://purl.obolibrary.org/obo/MS_1000032) done to the hardware.
 
 ### Multiple configurations
 
@@ -35,7 +35,7 @@ When handling an instrument with multiple mass analyzers like an [MS:1003971|ion
             "parameters": [
             {
                 "accession": "MS:1000079",
-                "name": "fourier transform ion cyclotron resonance mass spectrometer"
+                "name": "fourier transform ion cyclotron resonance"
             }
             ]
         },

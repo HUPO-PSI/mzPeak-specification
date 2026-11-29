@@ -385,7 +385,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
             "parameters": [
               {
                 "accession": "MS:1000079",
-                "name": "fourier transform ion cyclotron resonance mass spectrometer"
+                "name": "fourier transform ion cyclotron resonance"
               }
             ]
           },

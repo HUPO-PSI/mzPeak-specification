@@ -143,6 +143,11 @@ efficiency.
     <img src="../../assets/img/chunking_process.svg" alt="The process of cutting the data array into chunks"/>
 </figure>
 
+When a chunk starts or ends on a `null`, use the nearest non-`null` value in the chunk for that boundary coordinate. If a chunk encoding
+indicates that the start point is not included in the `chunk_values` array, it refers specifically to the value used for `chunk_start`. In this
+case, seeing a `chunk_values` array that starts with a `null` indicates to the reader that the `chunk_start` is the *second* value in the array
+since there **MUST NOT** be a run of more than two `null`s and the chunking algorithm splits null pairs at boundaries.
+
 ## Chunk encodings
 
 ### Basic encoding
@@ -151,11 +156,11 @@ efficiency.
 
 When storing centroids, or sparse data that are not similarly spaced but still wanting the chunked layout,
 no special encoding of the chunk values is necessary. Values within each chunk are written as-is to the
-chunk-values array. This does not improve compressibility, but it keeps a consistent schema for other
+`chunk_values` array. This does not improve compressibility, but it keeps a consistent schema for other
 entries that *would* benefit from a different encoding.
 
 !!! note
-    The start point is *excluded* from the chunk-values array. `chunk_start` [MUST]{class="must-chip"} equal the first
+    The start point is *excluded* from the `chunk_values` array. `chunk_start` [MUST]{class="must-chip"} equal the first
     coordinate in the chunk, and readers [MUST]{class="must-chip"} copy it from the `chunk_start` column.
 
 ### Delta encoding
@@ -167,7 +172,7 @@ encoding of the coordinates. While the same encoding *could* be done on 32-bit f
 the loss of precision is substantial.
 
 !!! note
-    The start point is *excluded* from the chunk-values array. `chunk_start` [MUST]{class="must-chip"} equal the first
+    The start point is *excluded* from the `chunk_values` array. `chunk_start` [MUST]{class="must-chip"} equal the first
     coordinate in the chunk, and readers [MUST]{class="must-chip"} copy it from the `chunk_start` column.
 
 ??? example "Python — null-aware delta encode/decode"

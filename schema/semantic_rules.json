@@ -71,7 +71,7 @@
       "requirement_level": "MAY",
       "cv_terms_combination_logic": "OR",
       "cv_terms": [
-        { "cv_identifier_ref": "MS", "term_accession": "MS:1000585", "term_name": "contact person attribute",
+        { "cv_identifier_ref": "MS", "term_accession": "MS:1000585", "term_name": "contact attribute",
           "use_term": false, "use_term_name": false, "allow_children": true, "is_repeatable": true }
       ]
     },
@@ -85,11 +85,11 @@
       "cv_terms": [
         { "cv_identifier_ref": "MS",   "term_accession": "MS:1000548",   "term_name": "sample attribute",
           "use_term": false, "allow_children": true, "is_repeatable": true },
-        { "cv_identifier_ref": "PATO", "term_accession": "PATO:0001241", "term_name": "quality of an object",
+        { "cv_identifier_ref": "PATO", "term_accession": "PATO:0001241", "term_name": "physical object characteristic",
           "use_term": false, "allow_children": true, "is_repeatable": true },
         { "cv_identifier_ref": "GO",   "term_accession": "GO:0005575",   "term_name": "cellular_component",
           "use_term": false, "allow_children": true, "is_repeatable": true },
-        { "cv_identifier_ref": "BTO",  "term_accession": "BTO:0000000",  "term_name": "brenda source tissue ontology",
+        { "cv_identifier_ref": "BTO",  "term_accession": "BTO:0000000",  "term_name": "tissues, cell types and enzyme sources",
           "use_term": false, "allow_children": true, "is_repeatable": true }
       ]
     },

@@ -66,8 +66,8 @@ A conformant reader [MUST]{class="must-chip"}:
 **Semantic.** A conformant archive [MUST]{class="must-chip"} satisfy:
 
 - Parallel columns of an entity have equal length.
-- The sorting-rank-0 index array is ascending, and each successive sorting-rank-n column sorts ascending within
-  the same value of the sorting-rank-0 column.
+- Ranked arrays are in non-decreasing lexicographic order: the sorting-rank-0 index array is ascending, and each
+  sorting-rank-n column is non-decreasing within runs of equal values in ranks 0 to n−1. Arrays without a rank impose no order.
 - Every non-null foreign key resolves to an existing key/id.
 - Chunks of an entity are ascending by `chunk_start` and non-overlapping.
 - Within an `entity_type` + `data_kind`, all `array_index` entries share one layout family — either every entry

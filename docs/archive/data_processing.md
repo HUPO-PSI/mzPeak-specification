@@ -86,7 +86,7 @@ The resolved data processing method does not combine with the default data proce
 
 This means that it is *possible* for an array index entry to override the metadata table, but not the other way around. The only way to allow for
 heterogeneity in the resolved data processing method within the same array index entry's column is if it is allowed to vary with the entity's metadata.
-Care [SHOULD]{class="should-chip"} be taken to keep these values compare-able.
+All values within an data array should be manipulated in a similar enough fashion to be in comparable units and scale.
 
 
 **Type:** `array`

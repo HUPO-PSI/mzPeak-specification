@@ -34,7 +34,7 @@ Additional members and metadata keys are permitted and [MUST NOT]{class="must-no
 A conformant writer [MUST]{class="must-chip"}:
 
 - Produce a conformant archive.
-- Write a Parquet **page index** for all columns and **column statistics** for row groups.
+- Write a Parquet **page index** and **column statistics** for row groups for all non-encrypted columns.
 - Declare every CV used in `cv_list`, with a `uri` that identifies a fixed release or snapshot
   and the matching `version`.
 - Record an array index sufficient to reconstruct every array **without parsing column names**.
@@ -90,8 +90,7 @@ SHA-1 or MD5 for integrity checks, and while these are suitable for detecting bi
 to exploitation. Mo practical attack on SHA-512 is known. An mzPeak file may be checked for integrity
 by rehashing each contained file and confirming the hex-digested checksum, stored in lowercase without separators, matches
 the value shown in the `mzpeak_index.json` file for that file. For encrypted Parquet files, this hashing should be done on the
-encrypted bytes. Files not described in `mzpeak_index.json` are not governed by this specification and should not be tested.
-Additionally, the entire ZIP archive for packed archives should not be hashed because the packed and unpacked versions of the
+encrypted bytes. Additionally, the entire ZIP archive for packed archives should not be hashed because the packed and unpacked versions of the
 same mzPeak file are equally valid.
 
 Nothing prevents a malicious user from replacing a file and editing the `mzpeak_index.json` to show the new file's checksum.

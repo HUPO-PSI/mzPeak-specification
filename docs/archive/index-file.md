@@ -595,7 +595,8 @@ below.
 The `id` property of every entry in these metadata lists (software, samples, source files, scan settings,
 data processing methods, instrument configuration, and the run) [MUST]{class="must-chip"} be unique within their
 lists. Their referencing contexts explicitly declare which lists they refer to, either through the `x-key-space/x-references`
-directives in the JSONSchema or through explicit definition in the specification.
+directives in the JSONSchema or through explicit definition in the specification. `x-key-space` defines a namespace in which
+all identifiers must be unique. `x-references` refers to the `x-key-space` that the identifier should be looked up in.
 
 - [`cv_list`](./cv_list.md) [(schema)](https://github.com/HUPO-PSI/mzPeak-specification/blob/main/schema/cv_list.json)
 - [`file_description`](./file_description.md) [(schema)](https://github.com/HUPO-PSI/mzPeak-specification/blob/main/schema/file_description.json)

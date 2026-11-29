@@ -117,8 +117,8 @@ memory to realize the speedup.
 
 When writing an mzPeak archive, the writer [MUST]{class="must-chip"} write a
 [page index](https://parquet.apache.org/docs/file-format/pageindex/) and row group-level column
-statistics. Most libraries that write Parquet support writing the page index even if
-they do not themselves use it when reading.
+statistics except when encryption is required. Most libraries that write Parquet support writing
+the page index even if they do not themselves use it when reading.
 
 The row group-level column statistics stores the minimum and maximum values in the column across
 the entire row group. These are useful for deciding if the reader needs to even visit a row group,

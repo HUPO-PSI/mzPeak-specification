@@ -108,7 +108,7 @@
             },
             "sorting_rank": {
                 "type": ["integer", "null"],
-                "description": "What order, following the entity index, this column was sorted in ascending order if any. The lower the rank, the earlier the dimension was sorted, starting from 0. If this value is null or absent, this array is assumed not to be sorted.",
+                "description": "The order in which this column was sorted ascending, if any. Rank 0 is the entity index and rank 1 is the main axis. The lower the rank, the earlier the dimension was sorted. If this value is null or absent, the array imposes no sort order, except for the `<entity_type>_index` entry, whose rank is 0.",
                 "default": null
             },
             "data_processing_id": {

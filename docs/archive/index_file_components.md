@@ -129,13 +129,13 @@ The name of the file, relative to the root of the archive
 
 The kind of entity being described in one facet or another by this file
 
-*Examples:* `"spectrum"`, `"chromatogram"`, `"other"`, `"proprietary"`, `"wavelength_spectrum"`
+*Examples:* `"spectrum"`, `"chromatogram"`, `"other"`, `"proprietary"`, `"wavelength_spectrum"`, `"provenance"`
 
 **`data_kind`** - `string` *(required)*
 
 The facet of the entity being described in this file
 
-*Examples:* `"data_arrays"`, `"metadata"`, `"peaks"`, `"scans"`, `"precursors"`, `"selected_ions"`, `"products"`, `"other"`, `"proprietary"`
+*Examples:* `"data_arrays"`, `"metadata"`, `"peaks"`, `"scans"`, `"precursors"`, `"selected_ions"`, `"products"`, `"signature"`, `"sdrf"`, `"other"`, `"proprietary"`
 
 **`column_mapping`** - `array` of [`column_mapping`](#column_mapping) *(optional)*
 

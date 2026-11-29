@@ -91,7 +91,8 @@
             "chromatogram",
             "other",
             "proprietary",
-            "wavelength_spectrum"
+            "wavelength_spectrum",
+            "provenance"
           ],
           "$comment": "Controlled values are spelled with underscores, not spaces: `wavelength_spectrum`. A reader encountering a value outside the controlled list treats it as `other`, so this is intentionally not a closed `enum`.",
           "description": "The kind of entity being described in one facet or another by this file"
@@ -106,6 +107,8 @@
             "precursors",
             "selected_ions",
             "products",
+            "signature",
+            "sdrf",
             "other",
             "proprietary"
           ],

@@ -30,7 +30,7 @@ range of properties like taxonomy, tissue type, and more are defined. This overl
 
 ### Relationship with SDRF
 
-A [Sample and Data Relationship Format (SDRF)](https://www.psidev.info/sdrf-sample-data-relationship-format) (Guidelines at <<https://sdrf.quantms.org>)> file may
+A [Sample and Data Relationship Format (SDRF)](https://www.psidev.info/sdrf-sample-data-relationship-format) (guidelines at [sdrf.quantms.org](https://sdrf.quantms.org)) file may
 be embedded directly in an mzPeak archive as a file. This allows the entire experimental design, as defined by the
 data producer or in-so-far as was known at the time the data were deposited to be shared with new users. Embedding the complete file provides the
 reader with broader context on the experimental design and relationship with other data files. This makes the dataset

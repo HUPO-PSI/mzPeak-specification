@@ -71,7 +71,7 @@ spectra. The same key name construction is used for all signal data layouts rega
       "unit": null,                   // Values have no unit
       "buffer_format": "index",       // This column is an index along the actual layout
       "transform": null,              // No transformation applied
-      "data_processing_id": null,     // Use the default data-processing method
+      "data_processing_id": null,     // Use the entry's, else the run's data-processing method
       "buffer_priority": "primary",
       "sorting_rank": 0               // Sorted within entries; other arrays sort after
     },

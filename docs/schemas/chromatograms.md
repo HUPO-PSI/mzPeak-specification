@@ -43,8 +43,7 @@ This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 
 - **`index`** (uint64) - the ascending 0-based index, incrementing by 1 per entry. Primary key for the `chromatogram` facet.
 - **`id`** (string) - a unique string identifier. Unlike for spectra, there is no "nativeId" format definition for chromatograms at this time.
-- [**`scan_polarity (MS:1000465)`**](http://purl.obolibrary.org/obo/MS_1000465)
-  (integer) - `1`, `-1`, or `null`.
+- [**`scan_polarity (MS:1000465)`**](http://purl.obolibrary.org/obo/MS_1000465) (integer) - `1` (positive [`MS:1000130`](http://purl.obolibrary.org/obo/MS_1000130)), `-1` (negative [`MS:1000129`](http://purl.obolibrary.org/obo/MS_1000129)), or `null`.
 - [**`chromatogram_type (MS:1000626)`**](http://purl.obolibrary.org/obo/MS_1000626)
   (CURIE string) - e.g. total ion current
   ([`MS:1000235`](http://purl.obolibrary.org/obo/MS_1000235)), selected ion
@@ -102,7 +101,7 @@ from another chromatogram, `precursor_index` and `precursor_id` are normally `nu
 
 This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 
-Like the `precursor` group, outside of sequential, multiple or parallel reaction monitoring, this table will be empty
+Like the `precursors` table, outside of sequential, multiple or parallel reaction monitoring, this table will be empty
 or absent. Its schema is identical to the [spectrum selected ion schema](./spectra.md#spectrum-selected-ion-metadata-spectra_metadata_selected_ionsparquet)
 save that any time a precursor is referred to, it is a `chromatogram`, not a `spectrum`.
 
@@ -118,8 +117,8 @@ save that any time a precursor is referred to, it is a `chromatogram`, not a `sp
 
 This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 
-When describing single reaction monitoring (SRM) or multiple reaction monitoring (MRM) experiments, each product ion is
+When describing selected reaction monitoring (SRM) or multiple reaction monitoring (MRM) experiments, each product ion is
 isolated separately with a different isolation window. This table is usually empty or absent. Its schema is identical to
 the [spectrum products schema](./spectra.md#spectrum-product-selection-metadata-spectra_metadata_productsparquet) save
 that any time a precursor is referred to, it is a `chromatogram`, not a `spectrum`. For SRM or MRM acquisitions, the
-precursor isolation window and selected ion describes Q1 and the product isolation window describes Q3.
+precursor isolation window and selected ion describe Q1 and the product isolation window describe Q3.

@@ -3,8 +3,8 @@
 An mzPeak archive is made up of multiple named files. To leave room for future
 files and avoid complicated file-name resolution, an **index file** identifies
 the contents of each file and broadly defines the kind of schema it carries. The
-file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the archive [MUST]{class="must-chip"} be listed in its `files` array.
-
+file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
+archive [MUST]{class="must-chip"} be listed in its `files` array.
 
 <div class="code-height-limit" markdown>
 
@@ -95,7 +95,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
           "unit": "MS:1000131"
         },
         {
-          "name": "polynomial delta coordinate interpolation",
+          "name": "polynomial delta coordinate interpolation parameters",
           "path": "polynomial_delta_coordinate_interpolation",
           "accession": "MS:1003821"
         }
@@ -202,7 +202,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
           "accession": "MS:1000041"
         },
         {
-          "name": "intensity",
+          "name": "peak intensity",
           "path": "peak_intensity",
           "accession": "MS:1000042",
           "unit": "MS:1000131"
@@ -361,7 +361,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
             "value": "SN06061F"
           }
         ],
-        "software_reference": "Xcalibur"
+        "software_id": "Xcalibur"
       },
       {
         "components": [
@@ -412,7 +412,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
             "value": "SN06061F"
           }
         ],
-        "software_reference": "Xcalibur"
+        "software_id": "Xcalibur"
       }
     ],
     "file_description": {
@@ -494,7 +494,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
                 "name": "Conversion to mzML"
               }
             ],
-            "software_reference": "pwiz"
+            "software_id": "pwiz"
           },
           {
             "order": 2,
@@ -505,7 +505,7 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
                 "value": "-p -c -y -z -u small.mzML -o small.chunked.mzpeak"
               }
             ],
-            "software_reference": "mzpeak_prototyping_convert1"
+            "software_id": "mzpeak_prototyping_convert1"
           }
         ]
       }
@@ -546,6 +546,10 @@ file [MUST]{class="must-chip"} be serialized as UTF-8. Every other member of the
 ```
 
 </div>
+<figcaption>
+An example <code>mzpeak_index.json</code> file. It includes values generated at a point in time
+referring to specific releases of controlled vocabularies, not pinned recommendations.
+</figcaption>
 
 The `metadata` object carries the archive `version`, the `cv_list` declaring every
 controlled vocabulary used (with source URI and version, so CURIEs resolve
@@ -561,8 +565,8 @@ The entries of the `files` array are [file entries](./index_file_components.md#f
 part of the mzPeak archive itself. Each entry pairs a [`data_kind`](data-kinds.md) with an [`entity_type`](entity-types.md).
 Both are *loose enumerations* expected to grow over time; resolving files by these controlled terms is more robust than matching
 file names. Each entry has a checksum, a SHA-512 hex digest that can be computed by re-hashing the bytes of the file to check
-for data corruption. Hex-digest matching [MUST NOT]{class="must-not-chip"} be treated as proof the data have not been tampered with, as the checksum
-in the index is not protected. See the [provenance](../schemas/provenance.md) for a discussion of this. Each entry also contains
+for data corruption. Hex-digest matching is not proof the data have not been tampered with, as the checksum
+in the index is not protected. See [Provenance and Signing](../schemas/provenance.md) for a discussion of this. Each entry may contains
 a list of parameters that may be used similarly to [source files](./file_description.md#source_file), though some of these will
 be redundant with the existing attributes. For most common mzPeak archive members, this list is empty, but for other embedded files,
 like raster images, the parameters list provides a description of the file's format e.g. a [`MS:1001459|file format`](http://purl.obolibrary.org/obo/MS_1001459)
@@ -576,9 +580,9 @@ search, and index `cvParam`-like data. The `column_mapping` object defines an ex
 column to an externally controlled definition like a controlled vocabulary term or a user-defined column.
 
 When a column is defined in the appropriate schema, its `path` is pre-defined with the last entry in the
-`path` being the actual column name. When not defined, the column name [SHOULD]{class="should-chip"} start with `opt_`. This
-provision ensures that if a new column is added to the specification, it will not collide with an existing user-defined
-column name.
+`path` being the actual column name. When not defined in this specification, the column name [MUST]{class=must-chip}
+start with `opt_`, see [Metadata Tables](../layouts/metadata-tables.md#column-naming). This provision ensures that if a new
+column is added to the specification, it will not collide with an existing user-defined column name.
 
 More is described in [the components section](./index_file_components.md)
 
@@ -602,20 +606,20 @@ directives in the JSONSchema or through explicit definition in the specification
 - [`scan_settings_list`](./scan_settings_list.md) [(schema)](https://github.com/HUPO-PSI/mzPeak-specification/blob/main/schema/scan_settings_list.json)
 - [`run`](./ms_run.md) [(schema)](https://github.com/HUPO-PSI/mzPeak-specification/blob/main/schema/ms_run.json)
 
-
+<!--
 !!! question "Open item — cleartext vs. encrypt-able metadata"
     Anything in `mzpeak_index.json` is necessarily cleartext to all readers.
     Anything in a Parquet footer's key–value pairs *is* encrypt-able. The index is
     JSON for convenience and ease of access from scripting languages; whether some
-    fields should move to encrypt-able Parquet metadata is unresolved.
+    fields should move to encrypt-able Parquet metadata is unresolved. -->
 
 ## Format Versioning
 
 The mzPeak archive's format version is written in `mzpeak_index.metadata.version`. The
 value is formatted as a semantic version `#!js /(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)/`.
-Version compatibility [SHOULD]{class="should-chip"} be consistent with semantic versioning rules.
+The format version follows Semantic Versioning 2.0.0.
 
-If a reader encounters a file with a major `version` greater than it knows how to read, it [SHOULD]{class="should-chip"}
+If a reader encounters a file with a major `version` greater than it knows how to read, it [MUST]{class=must-chip}
 report an error. Attempting to parse the data under the previous rules [MAY]{class="may-chip"} lead to a cascade of additional
 errors.
 
@@ -633,10 +637,15 @@ version.
 ### Profiles
 
 Profiles are separately versioned entities that add additional validation rules and contextual metadata.
-An archive that follows a profile declares it in `metadata`. For example, [Imaging profile](../profiles/imaging.md)
-is declared by setting `metadata.imaging.is_imaging` to `true`.
+An archive that follows a profile declares it in `metadata`. A profile is declared by setting its `metadata.<namespace>.enabled`
+to `true`. For example, [Imaging profile](../profiles/imaging.md) is declared by setting `metadata.imaging.enabled` to `true`.
+
 
 ### For validation
 
 New minor or patch versions [MAY]{class="may-chip"} add additional validation rules, but new minor versions [SHOULD NOT]{class="should-chip"}
 invalidate files valid under previous minor versions. Profiles [SHOULD]{class="should-chip"} abide by the same rules.
+
+Only minor and major versions [MAY]{class=may-chip} add validation rules. A new minor version [MUST NOT]{class=must-chip} make a file invalid that was
+valid under an earlier minor version of the same major version. A validator [MUST]{class=must-chip} apply the rules of the version given in
+`metadata.version`.

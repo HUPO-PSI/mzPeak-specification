@@ -316,6 +316,12 @@ figcaption::before {
   font-weight: bold;
 }
 
+code {
+  break-inside: avoid;
+}
+
+
+
 @media print {
   @page wide-table {
     size: 17in 11in;

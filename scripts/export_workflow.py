@@ -10,12 +10,18 @@ def main():
 
     # Remove the root `index.md` which is not appropriate for a specification
     # document. The modified config is rebuilt which takes ~10 seconds
-    config = config.replace("- Home: index.md", '')
+    config = (
+        config.replace("- Home: index.md", "")
+        .replace("- Implementations: implementations.md", "")
+        .replace("- Tools: tools.md", "")
+    )
     server = subprocess.Popen([
         sys.executable,
         '-m',
         'mkdocs',
         'serve',
+        '-a',
+        'localhost:8778',
         '-f',
         '-',
     ], stdin=subprocess.PIPE)
@@ -26,19 +32,29 @@ def main():
     server.stdin.close()
 
     # Wait for the build process to finish
-    time.sleep(20)
+    time.sleep(15)
 
     # Run the automated PDF export through Puppeteer printing
-    subprocess.check_call([
-        "node",
-        "scripts/export_to_pdf.js",
-        "http://localhost:8000/mzPeak-specification/print_page/",
-        "mzPeak-specification.pdf",
-        'mzPeak'
-    ])
+    subprocess.check_call(
+        [
+            "node",
+            "scripts/export_to_pdf.js",
+            "http://localhost:8778/mzPeak-specification/print_page/",
+            "mzPeak-specification.pdf",
+            "mzPeak",
+        ]
+    )
 
     # Terminate the server process
     server.kill()
+
+    subprocess.check_call(
+        [
+            sys.executable,
+            "scripts/add_pdf_bookmarks.py",
+            "mzPeak-specification.pdf",
+        ]
+    )
 
 if __name__ == '__main__':
     main()

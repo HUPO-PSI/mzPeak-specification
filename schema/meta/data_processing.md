@@ -15,7 +15,7 @@ The data processing section is meant to describe a data processing pipeline, ass
               "name": "Conversion to mzML"
             }
           ],
-          "software_reference": "pwiz"
+          "software_id": "pwiz"
         },
         {
           "order": 2,
@@ -33,7 +33,7 @@ The data processing section is meant to describe a data processing pipeline, ass
               "name": "precursor recalculation"
             }
           ],
-          "software_reference": "superSecretTool3214"
+          "software_id": "superSecretTool3214"
         }
       ]
     }
@@ -74,7 +74,7 @@ falls back to the value in the primary metadata table for that entry, and if tha
 </figcaption>
 </figure>
 
-The data processing resolution order shown in the figure above demonstrates the process where each scope falls back to a higher level description.
+A reader determines the data processing method of an array from the first non-null value of: the `data_processing_id` of its array index entry or auxiliary array &rarr; the `data_processing_id` of the entity's metadata row; run.default_data_processing_id
 A data array may be processed in a specific way that is distinct from how the rest of its source entity was processed, such as when describing
 centroid and profile data processed with different software. A single spectrum might be processed differently than another, such as when applying
 one transformation to data from one mass analyzer and a different transformation to data acquired on another mass analyzer in hybrid instruments.

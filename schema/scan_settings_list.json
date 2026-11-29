@@ -20,7 +20,7 @@
           "description": "The unique identifier for this scan settings configuration amongst all scan settings in this file.",
           "x-key-space": "scan_settings"
         },
-        "source_file_references": {
+        "source_file_ids": {
           "type": "array",
           "items": {
             "type": "string"
@@ -50,6 +50,11 @@
         "parameters"
       ],
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "A unique identifier for this target, amongst all other targets in this file.",
+          "x-key-space": "target"
+        },
         "parameters": {
           "type": "array",
           "items": {

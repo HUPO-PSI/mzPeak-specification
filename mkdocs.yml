@@ -1,8 +1,8 @@
 site_name: mzPeak Specification
 site_description: >-
-  The mzPeak file format — a next-generation open standard for storing mass
+  The mzPeak file format: a next-generation open standard for storing mass
   spectrometry spectra, chromatograms, and instrument metadata, built on Apache
-  Parquet. A HUPO-PSI recommendation.
+  Parquet. A working draft intended for the HUPO-PSI Document Process.
 site_author: HUPO-PSI Mass Spectrometry and Proteomics Informatics Working Groups
 site_url: https://hupo-psi.github.io/mzPeak-specification/
 
@@ -65,6 +65,10 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
 extra:
   status:
     draft: Draft
@@ -86,7 +90,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-      toc_depth: 3
+      toc_depth: 5
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.betterem
@@ -115,7 +119,7 @@ markdown_extensions:
 plugins:
   - search
   - enumerate-headings:
-      toc_depth: 6                 # number down to 1.1.1, matching the existing TOC depth
+      toc_depth: 5                 # number down to 1.1.1, matching the existing TOC depth
       strict: false                # don't fail the --strict build on pages that skip a heading level
       increment_across_pages: true # continuous numbering in nav order (each page = next top-level section)
       exclude:
@@ -128,7 +132,7 @@ plugins:
       # Table of contents
       add_table_of_contents: true
       toc_title: 'Table of Contents'
-      toc_depth: 6
+      toc_depth: 5
       # Content-related
       add_full_urls: false
       enumerate_headings: true

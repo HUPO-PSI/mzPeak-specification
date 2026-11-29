@@ -81,17 +81,26 @@ to exceed their default size limits for highly variable values like m/z.
 </figcaption>
 </figure>
 
-**Recommendations**:
+#### Recommendations
+
+For [signal data](../layouts/signal-data.md), the [point layout](../layouts/point-layout.md) can easily translate
+one row to a fixed amount of data, while the [chunked layout](../layouts/chunked-layout.md) cannot. Both store
+use fixed byte-scale data pages, but a chunked row stores many data points while a point row always stores a single
+data point. The following recommendations apply to both of these layouts. The row group size limits in terms of raw
+bytes provide an upper bound to both avoid buffering too much data while writing and to keep row groups granular enough
+that Parquet implementations without read access to the page index to still benefit from predicate push-down for
+random access. For [metadata layout](../layouts/metadata-tables.md) tables, there is little need for this level of
+optimization.
 
 When size is not a substantial issue, or truly random access granularity is more important than 10% larger files:
 
 - 1 MB of data per data page
-- 1 million rows per row group
+- 1 million rows per row group or 500 MB of data per row group
 
 When size is important, and truly random access granularity is less important:
 
 - 8 MB of data per data page
-- 4-8 million rows per row group
+- 4-8 million rows per row group or 500 MB of data per row group
 
 Truly random access usually happens when there is weak/no temporal or proximal association between reads. This may happen
 when reading indices sorted by precursor mass for example. The consequence is that readers repeatedly decompress whole data pages

@@ -53,7 +53,7 @@ the [chunked layout](chunked-layout.md) is used.
 The array index is stored in the Parquet metadata of the
 [`data_arrays`](../archive/data-kinds.md) or [`peaks`](../archive/data-kinds.md) files under
 `<entity_type>_array_index` e.g. `spectrum_array_index` for spectra or
-`chromatogram_array_index` for chromatograms, and `wavelength_spectrum_array_index` for UV-viz wavelength
+`chromatogram_array_index` for chromatograms, and `wavelength_spectrum_array_index` for UV-Viz wavelength
 spectra. The same key name construction is used for all signal data layouts regardless of
 `data_kind`.
 
@@ -117,10 +117,10 @@ formats. The available `buffer_format` values are:
 | `buffer_format` | Used by | Meaning |
 | :-- | :-- | :-- |
 | `index` | *any* | This array is an index that runs parallel to the actual measure values. The index value is the same across the entire entry for a single entity. |
-| `point` | [point](point-layout.md) | The array is stored in the point layout. The point layout is all-or-nothing — **every** array other than the index [MUST]{class="must-chip"} be `point` (see [Conformance](../conformance.md#validation)). |
+| `point` | [point](point-layout.md) | The array is stored in the point layout. The point layout is all-or-nothing, **every** array other than the index [MUST]{class="must-chip"} be `point` (see [Conformance](../conformance.md#validation)). |
 | `chunk_values` | [chunked](chunked-layout.md) | The "main" axis values bounded between a chunk's start and end, encoded for better compressibility (in addition to Parquet's own encoding). |
 | `chunk_start` | [chunked](chunked-layout.md) | The starting value of the main axis for the chunk, inclusive. |
-| `chunk_end` | [chunked](chunked-layout.md) | The ending value of the main axis for the chunk, inclusive. It should be less than or equal to the next chunk's `chunk_start`. |
+| `chunk_end` | [chunked](chunked-layout.md) | The ending value of the main axis for the chunk, inclusive. It [MUST]{class=must-chip} be less than the next chunk's `chunk_start`. |
 | `chunk_encoding` | [chunked](chunked-layout.md) | A CURIE indicating how `chunk_values` was encoded. |
 | `chunk_secondary` | [chunked](chunked-layout.md) | Values of an array other than the main axis for the chunk. |
 | `chunk_transform` | [chunked](chunked-layout.md) | A decomposed representation of an array in the chunk: opaquely transformed raw bytes (e.g. MS-Numpress) or a struct defined by the transform (e.g. grid encoding). May appear *in addition* to a referenced `chunk_values` or `chunk_secondary` column. |
@@ -185,7 +185,7 @@ to have `sorting_rank` 0. An example is shown in the JSON text in [The Array Ind
 ### Parallel time index
 
 In addition to the `<entity_type>_index` column, the writer [MAY]{class="may-chip"} include a parallel
-`<entity_type>_time` column which [MUST]{class="must-chip"} store the [scan start time](http://purl.obolibrary.org/obo/MS_1000016)
+`<entity_type>_time` column which [MUST]{class="must-chip"} store the first [scan start time](http://purl.obolibrary.org/obo/MS_1000016)
 associated with that entity, stored as a scalar float64. This applies naturally to mass spectra, but is redundant
 for chromatograms or traces. Its array index entry has a `buffer_format` of `index`, an `array_type` of
 [`MS:1000595|time array`](http://purl.obolibrary.org/obo/MS_1000595), a `unit` of [`UO:0000031|minute`](http://purl.obolibrary.org/obo/UO_0000031)
@@ -218,16 +218,16 @@ required. Zero run stripping is not marked by a transform term, but [SHOULD]{cla
 in the [data processing method](../archive/data_processing.md) using the
 [`MS:1003901|zero intensity point trimming`](http://purl.obolibrary.org/obo/MS_1003901)
 term. Most run formats do not store zero runs and might only produce them at read time if requested.
-Readers are [NOT]{class="not-chip"} required to do so, though they may use either the coordinate
-spacing model stored in `polynomial_delta_coordinate_interpolation` derived in the
+Readers are not required to do so, though they may use either the coordinate
+spacing model stored in `polynomial_delta_coordinate_interpolation_parameters` derived in the
 [Null marking](#null-marking) section or the grid model if the [grid encoding](chunked-layout.md#grid-encoding)
 is provided in the chunked layout.
 
 A *zero run* is a sequence of three or more zero values, reduced to just its
-first and last positions. Zero runs can be very long and, outside of scenarios
-that assume a complete coordinate grid, provide no value. If a zero run needs to
-be reconstructed beyond the flanking points, the same method used for filling
-[null-marked](#null-marking) values can extend the run.
+first and last positions. Runs at the start or end of arrays keep only the first position.
+Zero runs can be very long and, outside of scenarios that assume a complete coordinate grid,
+provide no value. If a zero run needs to be reconstructed beyond the flanking points, the
+same method used for filling [null-marked](#null-marking) values can extend the run.
 
 ??? example "Python — finding the positions that are *not* part of a zero run"
     ```python
@@ -269,6 +269,12 @@ be reconstructed beyond the flanking points, the same method used for filling
 
 ### Null marking
 
+
+???+ warning "Spectra only"
+
+    The following section has been evaluated primarily for mass spectra. It [MUST NOT]{class=must-chip} be applied to
+    chromatograms or wavelength spectra until it has been evaluated for general accuracy there.
+
 For spectra with many small gaps, even zero-run stripping leaves too much
 unhelpful information. Instead, mzPeak replaces the flanking zero-intensity points
 with `null` m/z and intensity values; Parquet then skips storing the expensive
@@ -279,12 +285,15 @@ $$
     \delta mz \sim \beta_0 + \beta_1\,mz + \beta_2\,mz^2 + \epsilon
 $$
 
+where $δ mz = mz_i - mz_{i-1}$, the difference between two consecutive m/z values.
+
 If null marking is used zero run stripping [MUST]{class="must-chip"} be used.
 
 Not all data will produce a solvable linear system of equations. Writers [SHOULD]{class="should-chip"}
 attempt to fit the weighted least squares regression and if that fails, fall back on
-the global second median of $δ mz$. Writers [SHOULD NOT]{class="should-chip"} use a rank other than 2 or
-a different weighting for equivalence across implementations. A rank of 2 fits the both
+the global second median of $δ mz$ (the median of all values <= the median).
+Writers [SHOULD NOT]{class="should-chip"} use a rank other than 2 or a different weighting for
+equivalence across implementations. A rank of 2 fits both the
 evenly spaced and variably ascending spacing data well enough to produce accurate solutions,
 and does not increase the computational burden or risk of an unsolvable model.
 
@@ -343,14 +352,17 @@ two zero-intensity flanks, no meaningful peak model can be fit anyway, so the
 minuscule angle change is effectively lossless.
 
 The model parameters learned for each entry [MUST]{class="must-chip"} be stored in that entry's
-row in the associated metadata table, as `polynomial_delta_coordinate_interpolation`.
+row in the associated metadata table, as `polynomial_delta_coordinate_interpolation_parameters`.
 
-<div class="mzp-figure" markdown>
+<figure class="mzp-figure" markdown>
 ![Reconstruction-error plot for a Thermo dataset: m/z deviation after null marking is negligible across the mass range.](../assets/img/thermo_null_marking_err.png)
 ![Reconstruction-error plot for a Sciex dataset using delta encoding plus null marking, showing the small m/z deviation introduced.](../assets/img/sciex_null_marking_delta_encoding_error.png)
-</div>
+<figcaption>
+m/z deviation after null marking is negligible across the mass range for a Thermo dataset and a Sciex dataset.
+</figcaption>
+</figure>
 
-All MS-Numpress compression methods remain available and still give superior size
+All MS-Numpress compression methods remain available and may still give superior size
 reduction, at the cost of slightly larger accuracy loss. Using Numpress is a
 *transformation* that requires the [chunked layout](chunked-layout.md).
 
@@ -488,12 +500,12 @@ from the single non-null value of a segment that has only one.
 
 ### Null semantics for signal data
 
-Unless otherwise noted, readers [SHOULD]{class="should-chip"} treat `null` values in the sorting-
-rank-1 array of an entry as governed by this model, with parallel `null` values
-in any intensity arrays read as `0`. The sorting array, e.g. m/z array, should carry a `transform` of
+Unless otherwise noted, readers [SHOULD]{class="should-chip"} treat `null` values in the sorting-rank-1
+array of an entry as governed by this model, with parallel `null` values
+in any intensity arrays read as `0`. The sorting array, e.g. m/z array, [MUST]{class=must-chip} carry a `transform` of
 [`MS:1003902|zero intensity point trimming interpolation`](http://purl.obolibrary.org/obo/MS_1003902),
 which indicates that a model will be used to interpolate the values of the `null`s.
-The intensity array should carry a `transform` of [`MS:1003901|zero intensity point trimming`](http://purl.obolibrary.org/obo/MS_1003901)
+The intensity array [MUST]{class=must-chip} carry a `transform` of [`MS:1003901|zero intensity point trimming`](http://purl.obolibrary.org/obo/MS_1003901)
 which indicates that `null` values will be replaced with `0`.
 All other values at those points are read as-is, with null semantics meaning the
 value was absent. Writers using null marking [SHOULD]{class="should-chip"} use `null` only for the
@@ -505,7 +517,7 @@ parallel `null` is present in another array. This leads to a smaller reduction i
 file size but is completely lossless in every sense, unlike zero run stripping, which
 is only lossless when the zero-filled regions are added at read time.
 
-## Zero Stripping Null Marking Encoding Quick Reference
+## Zero Stripping And Null Marking Encoding Quick Reference
 
 <figure class="mzp-figure wide">
 <img src="../../assets/img/null_marking_encoding.svg" title="A quick visual reference showing the different stages of zero run stripping and null marking for writers" />

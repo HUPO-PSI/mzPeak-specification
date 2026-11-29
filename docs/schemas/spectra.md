@@ -1,6 +1,6 @@
 # Spectra
 
-Spectra are described by up to several files: a **signal** file
+Spectra are described by several files: a **signal** file
 (`spectra_data.parquet`), an optional **peaks** file (`spectra_peaks.parquet`),
 and a set of **metadata** files described below.
 
@@ -13,10 +13,10 @@ and a [`number_of_peaks (MS:1003059)`](http://purl.obolibrary.org/obo/MS_1003059
 read. Absence of either of these columns implies that that modality does not exist, or the presence of a value of `null` or 0.
 A reader [SHOULD]{class="should-chip"} allow the caller to indicate which representation it wants.
 
-For timsTOF-style data that is centroid in m/z but profiled in ion mobility, the consensus is to treat it as centroid
-for the mass-spectrum dimension and place it in `spectra_peaks.parquet`. The presence of the metadata column
-[`ion_mobility_frame_representation (MS:1003439)`](http://purl.obolibrary.org/obo/MS_1003439) [SHOULD]{class="should-chip"}
-tell the reader if the ion mobility centroids have been pre-picked or not.
+For timsTOF-style data that is centroid in m/z but profiled in ion mobility, it is treated as centroid
+for the m/z dimension and stored in `spectra_peaks.parquet`. Writers [SHOULD]{class=should-chip} write the column
+[`ion_mobility_frame_representation (MS:1003439)`](http://purl.obolibrary.org/obo/MS_1003439)
+for such spectra, to tell the reader whether the ion mobility centroids have been picked.
 
 ## Spectrum signal data - `spectra_data.parquet`
 
@@ -103,7 +103,7 @@ This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 - **`time`** (float64) - the data-acquisition start time. [SHOULD]{class="should-chip"} be
   replicated from the parallel `scan` facet for simpler filtering; for a spectrum
   with multiple scans it [SHOULD]{class="should-chip"} be the minimum value if the run is in
-  acquisition-time order. The time unit [MUST]{class="must-chip"} be [`UO:0000031|minute`](http://purl.obolibrary.org/obo/UO_0000031)..
+  acquisition-time order. The time unit [MUST]{class="must-chip"} be [`UO:0000031|minute`](http://purl.obolibrary.org/obo/UO_0000031).
 - [**`ms_level (MS:1000511)`**](http://purl.obolibrary.org/obo/MS_1000511) (unsigned integer) - the MS stage number
 - **`data_processing_id`** (string) - the `id` of a `data_processing` that governs this spectrum if it differs from
   `run.default_data_processing_id`; `null` otherwise. This applies to how spectrum properties were calculated.
@@ -117,7 +117,7 @@ This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 - **`auxiliary_arrays`** (list) - structures describing arrays that did not fit
   the [arrays-and-columns](../layouts/signal-data.md#arrays-and-columns)
   constraints. These may be large; load eagerly with care.
-- [**`polynomial_delta_coordinate_interpolation`**](http://purl.obolibrary.org/obo/MS_1003821) (list of float64) -
+- [**`polynomial_delta_coordinate_interpolation_parameters`**](http://purl.obolibrary.org/obo/MS_1003821) (list of float64) -
   parameters of the m/z delta model used to reconstruct [null-marked data](../layouts/signal-data.md#null-marking).
   There is no fixed length requirement, and this value [MAY]{class="may-chip"} be `null` or empty if no model
   was learned. Polynomial coefficient terms [MUST]{class="must-chip"} be written in ascending power, including any
@@ -128,7 +128,7 @@ This table uses the [metadata table](../layouts/metadata-tables.md) layout.
   [`MS:1000127`](http://purl.obolibrary.org/obo/MS_1000127) "centroid spectrum". If multiple representations are
   available, writers [SHOULD]{class="should-chip"} use [`MS:1000128`](http://purl.obolibrary.org/obo/MS_1000128).
 - [**`scan_polarity (MS:1000465)`**](http://purl.obolibrary.org/obo/MS_1000465)
-  (integer) - `1` (positive), `-1` (negative), or `null`.
+  (int8) - `1` (positive [`MS:1000130`](http://purl.obolibrary.org/obo/MS_1000130)), `-1` (negative [`MS:1000129`](http://purl.obolibrary.org/obo/MS_1000129)), or `null`.
 - [**`spectrum_type (MS:1000559)`**](http://purl.obolibrary.org/obo/MS_1000559)
   (CURIE string) - a child of MS:1000559, e.g. MS1 spectrum
   ([`MS:1000579`](http://purl.obolibrary.org/obo/MS_1000579)), MSn spectrum
@@ -150,14 +150,14 @@ This table uses the [metadata table](../layouts/metadata-tables.md) layout.
   one or more times - e.g.
     - [`spectrum_title (MS:1000796)`](http://purl.obolibrary.org/obo/MS_1000796).
     - [`ion_mobility_frame_representation (MS:1003439)`](http://purl.obolibrary.org/obo/MS_1003439)
-- [`spectra_combination (MS:1000570)`](http://purl.obolibrary.org/obo/MS_1000570) (CURIE string) - how multiple scans were combined to construct this spectrum. [MUST]{class="must-chip"} be a child term of [`MS:1000570|spectra combination`](http://purl.obolibrary.org/obo/MS_1000570) such as [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795) or [`MS:1000571|sum of spectra`](http://purl.obolibrary.org/obo/MS_1000571). If this column is absent, this value [SHOULD]{class="should-chip"} be assumed to be [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795).
+- [`spectra_combination (MS:1000570)`](http://purl.obolibrary.org/obo/MS_1000570) (CURIE string) - how multiple scans were combined to construct this spectrum. [MUST]{class="must-chip"} be a child term of [`MS:1000570|spectra combination`](http://purl.obolibrary.org/obo/MS_1000570) such as [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795) or [`MS:1000571|sum of spectra`](http://purl.obolibrary.org/obo/MS_1000571). If this column is absent or `null`, readers [MUST]{class=must-chip} treat this value as [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795).
 
 ### Reading spectra with both profile and centroid data available
 
 When reading spectra from mzPeak files, the user might want the profile representation even if the centroids are available, or vice-versa.
-Readers [SHOULD]{class="should-chip"} be prepared to offer separate methods for accessing the different modalities, and what to do if the desired modality is
-not available. This is a new problem, compared to mzML, which stored one and exactly one representation. For instrument vendors, who bundle
-their peak picking algorithm with the reading library, this is a non-issue.
+Readers should provide methods for accessing the different modalities, and what to do if the desired modality is not available. This is a
+new problem, compared to mzML, which stored one and exactly one representation. For instrument vendors, who bundle their peak picking algorithm
+with the reading library, this is a non-issue.
 
 <figure class="mzp-figure" id="reading-profile-centroid-flow-fig" markdown>
 <img src="../../assets/img/profile-or-centroid.svg" alt="How to decide how to read spectra with multiple modalities" />
@@ -259,12 +259,13 @@ see below.
 - **`source_index`** (uint64) - the `spectrum.index` this precursor belongs to (foreign key).
 - **`precursor_index`** (uint64) - the `spectrum.index` of the spectrum this spectrum was created from, the parent spectrum (foreign key). When this spectrum is not present in the current archive, this [MUST]{class="must-chip"} be `null`
 - **`precursor_id`** (string) - the `id` of the spectrum referenced by `precursor_index`. If `precursor_index` is `null`, this may still be populated,
-     but a [USI](https://www.psidev.info/usi) [SHOULD]{class="should-chip"} be used. For unpublished collections, use `USI000000` as the collection identifier with the `id` of a source
-     file in `file_description.source_files`.
+     but a [USI](https://www.psidev.info/usi) [SHOULD]{class="should-chip"} be used. For unpublished collections, use `USI000000` as the collection
+     identifier with the `id` of a source file in `file_description.source_files`.
 - **`isolation_window`** (group) - the isolation/selection window.
     - **`parameters`** (list) - controlled or uncontrolled parameters; see [the parameters list](../layouts/metadata-tables.md#the-parameters-list).
     - [MUST]{class="must-chip"} supply children of [`MS:1000792`](http://purl.obolibrary.org/obo/MS_1000792) (isolation-window
       attribute) one or more times; promote to columns when available - e.g. isolation-window target m/z, lower offset, upper offset.
+      If isolation window is absent or undefined, leave all columns `null`.
         - [`isolation_window_target` (MS:1000827)](http://purl.obolibrary.org/obo/MS_1000827)
         - [`isolation_window_lower_offset` (MS:1000828)](http://purl.obolibrary.org/obo/MS_1000828)
         - [`isolation_window_upper_offset` (MS:1000829)](http://purl.obolibrary.org/obo/MS_1000829)
@@ -276,8 +277,8 @@ see below.
         - [`collision_energy_ramp_end` (MS:1002014)](http://purl.obolibrary.org/obo/MS_1002014)
         - [`supplemental_collision_energy` (MS:1002680)](http://purl.obolibrary.org/obo/MS_1002680)
         - [`normalized_collision_energy` (MS:1000138)](http://purl.obolibrary.org/obo/MS_1000138)
-        - [`normalized_collision_energy_ramp_start` (MS:1002218)](http://purl.obolibrary.org/obo/MS_1002218)
-        - [`normalized_collision_energy_ramp_end` (MS:1002219)](http://purl.obolibrary.org/obo/MS_1002219)
+        - [`percent_collision_energy_ramp_start` (MS:1002218)](http://purl.obolibrary.org/obo/MS_1002218)
+        - [`percent_collision_energy_ramp_end` (MS:1002219)](http://purl.obolibrary.org/obo/MS_1002219)
         - [`activation_energy` (MS:1000509)](http://purl.obolibrary.org/obo/MS_1000509)
         - [`electron_beam_energy` (MS:1003410)](http://purl.obolibrary.org/obo/MS_1003410)
     - [MUST]{class="must-chip"} supply [`MS:1000044`](http://purl.obolibrary.org/obo/MS_1000044)
@@ -306,7 +307,7 @@ the case, writers [SHOULD]{class="should-chip"} write the `selected_ion_index` c
   (foreign key).
 - **`precursor_index`** (uint64) - the spectrum the selected ion was created from
   (foreign key). This [MUST]{class="must-chip"} be `null` when the precursor spectrum is not included in the written file.
-- **`selected_ion_index`** (uint64) - optional index value unique to this selected ion.
+- **`selected_ion_index`** (uint64) - optional 0-based index value unique to this selected ion, increment by 1 per entry.
 - **`ion_mobility_value`** (float64) / **`ion_mobility_type`** (CURIE string) - See the [`scan.ion_mobility_value`](#spectrum-scan-metadata-spectra_metadata_scansparquet) for details storing scalar values. If multiple ion mobility values are available for the selected ion that have been combined, but no ion mobility centroid is available as when a ramp has been used, report multiple `selected_ion` records, one for the ramp start and one for the ramp end.
 - **`parameters`** (list) - controlled or uncontrolled parameters; see [the parameters list](../layouts/metadata-tables.md#the-parameters-list).
 - [MUST]{class="must-chip"} supply a child of
@@ -328,9 +329,9 @@ the case, writers [SHOULD]{class="should-chip"} write the `selected_ion_index` c
 
 This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 
-When describing single reaction monitoring (SRM) or multiple reaction monitoring (MRM) experiments, each product ion is isolated separately
+When describing selected reaction monitoring (SRM) or multiple reaction monitoring (MRM) experiments, each product ion is isolated separately
 with a different isolation window. This table is usually empty or absent. For SRM or MRM acquisitions, the precursor isolation window and
-selected ion describes Q1 and the product isolation window describes Q3.
+selected ion describe Q1 and the product isolation window describe Q3.
 
 - **`source_index`** (uint64) - the spectrum this product belongs to (foreign key).
 - **`precursor_index`** (uint64) - the precursor this product belongs to (foreign key).

@@ -12,8 +12,8 @@ roughly what schema to expect.
 | `precursors`   | [metadata table](../layouts/metadata-tables.md) | `spectrum`, `chromatogram` | Precursor isolation and activation event tying the product scan to the precursor scan. Expected for `spectrum` and MRM or SRM `chromatogram` or similar |
 | `selected_ions`| [metadata table](../layouts/metadata-tables.md) | `spectrum`, `chromatogram` | Ions isolated during precursor selection. Like `precursors`, this is expected for `spectrum` and MRM or SRM `chromatogram` or similar |
 | `products`     | [metadata table](../layouts/metadata-tables.md) | `spectrum`, `chromatogram` | Target isolation windows used for reaction monitoring. May appear in SRM or MRM `spectrum` and `chromatogram`, but rare. |
-| `signature`    | [provenance](../schemas/provenance.md) | `provenance` | A table of cryptographic signatures of components of the archive used for certifying that the content as written was attested to by an instrument known to its owner or vendor. |
-| `proprietary`  | implementation-defined | Any | Entirely the purview of the writer (often an instrument vendor). Might not be Parquet. Should be ignored unless the reader is for that vendor. |
+| `signature`    | [provenance](../schemas/provenance.md) | `provenance` | An optional table of cryptographic signatures of members of the archive. |
+| `proprietary`  | implementation-defined | Any | Entirely the purview of the writer (often an instrument vendor). Might not be Parquet. Readers [MAY]{class=may-chip} ignore members of this kind. |
 | `other`        | implementation-defined | Any | None of the above. Might not be Parquet. |
 | `sdrf`         | TSV  | `other` | An embedded [SDRF](https://www.psidev.info/sdrf-sample-data-relationship-format) file for this archive |
 
@@ -26,6 +26,10 @@ Files marked `proprietary` and `other` are implementation-defined, but `other`
 files may still be of interest to non-vendor readers (for example, text or XML
 configuration files in an evolving metadata landscape). Vendors are encouraged
 to use `proprietary` for binary or hard-to-digest contents.
+
+Each `entity_type` [MUST]{class=must-chip} have at most one instance of each `data_kind` associated with it except
+for `proprietary` and `other`, which have no limits. Any `data_kind` that is unrecognized is counted
+as `other` for the purposes of this rule.
 
 
 ## Adding a new data kind
@@ -44,3 +48,7 @@ add a new data kind:
    type fits, create a new one — an LC-MS feature might associate with
    `spectrum`, but there is no clean one-to-one or one-to-many relationship
    between spectra and LC-MS features, so a new entity type may be needed.
+
+If applications define their own `data_kind` that is not added to this list,
+they [SHOULD]{class=should-chip} prefix them with `opt_` or some other proprietary prefix to prevent
+name collision.

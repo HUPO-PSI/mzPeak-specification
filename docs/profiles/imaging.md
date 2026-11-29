@@ -10,12 +10,12 @@ requirements to a [Core](../conformance.md#conformance-classes) archive; it take
 
 ## Marking an archive as imaging
 
-An archive is an imaging archive when `metadata.imaging.is_imaging` in
+An archive is an imaging archive when `metadata.imaging.enabled` in
 [`mzpeak_index.json`](../archive/index-file.md) is `true`. An imaging archive [MUST]{class="must-chip"} meet every
 requirement on this page.
 
 ```json
-{ "metadata": { "imaging": { "is_imaging": true } } }
+{ "metadata": { "imaging": { "enabled": true } } }
 ```
 
 ## Pixel positions
@@ -41,7 +41,7 @@ Pixel positions are columns of the
 scan pattern or line scan direction, are a record of the acquisition. A reader [MUST NOT]{class="must-not-chip"} use
 them to place pixels.
 
-## Grid geometry
+## Pixel grid geometry
 
 Exactly one entry of [`scan_settings_list`](../archive/scan_settings_list.md#imaging-ms) [MUST]{class="must-chip"}
 describe the pixel grid in its `parameters`:
@@ -78,7 +78,7 @@ name a commit, in the form
 
 ## What a validator checks
 
-1. `metadata.imaging.is_imaging` is `true`.
+1. `metadata.imaging.enabled` is `true`.
 2. The scan metadata table has integer columns `position_x` and `position_y`, each with a column
    mapping entry for its term. In every row both are set or both are null, and at least one row
    has both set.

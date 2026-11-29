@@ -9,7 +9,7 @@ mzPeak archives. Additionally, any of the Parquet files [MAY]{class="may-chip"} 
 
 ### Archive file order
 
-There is no required order of files in an mzPeak archive. As a matter of course the `mzpeak_index.json` will be the last file written to a ZIP archive. Some data files rely on information from other files, making reading the archive incrementally impractical at this time. File names within the archive [SHOULD]{class="should-chip"} be unique, but in some unusual scenarios a ZIP archive may contain multiple files with the same name, in which case the last instance [SHOULD]{class="should-chip"} be used.
+There is no required order of files in an mzPeak archive. As a matter of course the `mzpeak_index.json` will be the last file written to a ZIP archive. Some data files rely on information from other files, making reading the archive incrementally impractical at this time. File names within the archive [MUST]{class=must-chip} be unique.
 
 ### Unpacked archives
 
@@ -21,8 +21,7 @@ A conformant archive [MUST]{class="must-chip"}:
 
 - Have `mzpeak_index.json` valid against `schema/mzpeak_index.json`, carrying `metadata.version`
    (SemVer `MAJOR.MINOR.PATCH`).
-- Reference only present, valid Parquet files whose schema matches their
-   `entity_type`/`data_kind`.
+- Reference only present, valid Parquet files whose schema [MUST]{class=must-chip} match their `entity_type`/`data_kind`.
 - Declare in `metadata.cv_list` every CV prefix used anywhere, with `uri` and `version`.
 - Use exactly one signal layout per data/peak file (`point` or `chunk`), identified by the
    array-index `prefix`.
@@ -39,6 +38,8 @@ A conformant writer [MUST]{class="must-chip"}:
 - Declare every CV used in `cv_list`, with a `uri` that identifies a fixed release or snapshot
   and the matching `version`.
 - Record an array index sufficient to reconstruct every array **without parsing column names**.
+- Write unknown members, columns, metadata keys, `entity_type`/`data_kind`, or CV terms
+  without error, preserving their literal values.
 
 ## Conformant reader
 
@@ -51,6 +52,8 @@ A conformant reader [MUST]{class="must-chip"}:
 - Resolve CV parameters by **accession** (name is advisory).
 - Ignore unrecognized members, columns, metadata keys, `entity_type`/`data_kind`, or CV terms
   without error, preserving their literal values.
+- Report incompatible versions as errors.
+- Report unknown encodings, grid models, transforms or compressions as errors.
 
 ## Validation
 
@@ -63,15 +66,15 @@ A conformant reader [MUST]{class="must-chip"}:
 **Semantic.** A conformant archive [MUST]{class="must-chip"} satisfy:
 
 - Parallel columns of an entity have equal length.
-- The sorting-rank-0 coordinate array is ascending, and each successive sorting-rank-n column sorts ascending within
+- The sorting-rank-0 index array is ascending, and each successive sorting-rank-n column sorts ascending within
   the same value of the sorting-rank-0 column.
 - Every non-null foreign key resolves to an existing key/id.
 - Chunks of an entity are ascending by `chunk_start` and non-overlapping.
 - Within an `entity_type` + `data_kind`, all `array_index` entries share one layout family — either every entry
   is `point` or every entry is one of the `chunk_*` formats, omitting `index` columns. The two [MUST NOT]{class="must-not-chip"}
   be mixed.
-- Time columns (for example `spectrum.time` and `wavelength_spectrum_time`) are expressed in
-  [minutes](http://purl.obolibrary.org/obo/UO_0000031).
+- Time columns (for example metadata table `spectrum.time` and signal data layouts parallel time array, e.g. `wavelength_spectrum_time`)
+  are expressed in [UO:0000031|minute](http://purl.obolibrary.org/obo/UO_0000031).
 - Each signal Parquet file carries a [page index](https://parquet.apache.org/docs/file-format/pageindex/).
 - `data_type`, `array_type`, and `unit` CURIEs in the array index descend from their required
   CV parents (`MS:1000518`, `MS:1000513`, and a unit term respectively).
@@ -84,7 +87,7 @@ validator [MUST]{class="must-chip"} check them programmatically.
 All data storage media eventually degrades, and data transmission may also introduce small errors. Conformant mzPeak
 files [MUST]{class="must-chip"} include a SHA-512 checksum for each file described in the `mzpeak_index.json`. The mzML file format uses
 SHA-1 or MD5 for integrity checks, and while these are suitable for detecting bit rot, they are known to be vulnerable
-to exploitation. SHA-512 is quantum-resistant and has no known exploitation. An mzPeak file may be checked for integrity
+to exploitation. Mo practical attack on SHA-512 is known. An mzPeak file may be checked for integrity
 by rehashing each contained file and confirming the hex-digested checksum, stored in lowercase without separators, matches
 the value shown in the `mzpeak_index.json` file for that file. For encrypted Parquet files, this hashing should be done on the
 encrypted bytes. Files not described in `mzpeak_index.json` are not governed by this specification and should not be tested.
@@ -103,13 +106,17 @@ encrypting all of the data, the `provenance.parquet` [SHOULD]{class="should-chip
 Failure to do so does not render the .mzPeak archive invalid, but does make it unverifiable and unsuitable for some forms of
 regulatory evidence submission.
 
+For provenance verification only, a verifier [MAY]{class="may-chip"} locate the optional proof member by its exact reserved name
+`provenance.parquet`. Readers [MUST NOT]{class="must-not-chip"} use this exception to discover data members or require a proof table
+for ordinary archive reading. See [Provenance and Signing](schemas/provenance.md).
+
 ## Conformance classes
 
-**Core** - satisfies every [MUST]{class="must-chip"} above. **Profiles** are optional and add requirements for one kind
-of data. An archive declares a profile in the `metadata` of `mzpeak_index.json`; the
-[Imaging profile](profiles/imaging.md) is declared by setting `metadata.imaging.is_imaging` to
-`true`. A Core reader MUST still read Core content and ignore profile content it does not
-implement.
+**Core** - satisfies every [MUST]{class="must-chip"} above.
+
+**Profiles** are optional and add requirements for one kind of data. An archive declares a profile in the
+`metadata` of `mzpeak_index.json` as described in [the index file](archive/index-file.md#profiles). A **Core** reader [MUST]{class=must-chip}
+still read Core content and ignore profile content it does not implement.
 
 ## Demonstrating compliance
 

@@ -32,7 +32,7 @@
           "examples": [
             "http://purl.obolibrary.org/obo/ms/4.2.12/psi-ms.obo",
             "http://purl.obolibrary.org/obo/ms/4.1.186/psi-ms.obo",
-            "http://purl.obolibrary.org/obo/uo/2026-10-12/uo.obo"
+            "http://purl.obolibrary.org/obo/uo/releases/2026-01-16/uo.obo"
           ]
         }
       }

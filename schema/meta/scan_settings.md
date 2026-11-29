@@ -2,7 +2,7 @@
 
 This is primarily used for high-level configuration of data-independent acquisition strategies like SWATH or targeted MS.
 Additionally used for imaging MS to define the spatial scanning parameters. These settings are associated with the rest of
-the data in the archive through a link to an [instrument configuration](../instrument_configuration/).
+the data in the archive through a link to an [instrument configuration](instrument_configuration).
 
 ### Targeted MS
 
@@ -86,7 +86,7 @@ rather than scanning all unique entries in the [spectrum precursor table](../sch
 
 ### Imaging MS
 
-An imaging archive describes its pixel grid in the `parameters` list of one [`scan_settings`](#scan_settings) entry. The [Imaging profile](../profiles/imaging.md#grid-geometry) states which terms are required.
+An imaging archive describes its pixel grid in the `parameters` list of one [`scan_settings`](#scan_settings) entry. The [Imaging profile](../profiles/imaging.md#pixel-grid-geometry) states which terms are required.
 
 ```json
 {
@@ -143,7 +143,7 @@ An imaging archive describes its pixel grid in the `parameters` list of one [`sc
       "value": 100.0
     }
   ],
-  "source_file_references": [],
+  "source_file_ids": [],
   "targets": []
 }
 ```

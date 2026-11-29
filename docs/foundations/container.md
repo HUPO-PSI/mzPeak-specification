@@ -1,11 +1,12 @@
 # Container & Archive
 
 An mzPeak archive bundles several Parquet files and a JSON index under a single
-name, usually with the `.mzpeak` or `.mzPeak` extension. That bundle can be delivered
-three ways: as a ZIP archive, as an unpacked directory, or as a remote prefix
-(for example an HTTP server supporting range requests, S3, FTP, or WebDAV).
-Nested directories within an mzPeak archive [MAY]{class="may-chip"} be used, but all
-required members [MUST]{class="must-chip"} be stored at the root of the archive.
+name, usually with the `.mzpeak` or `.mzPeak` extension, the extension [SHOULD]{class=should-chip}
+be matched case-insensitively. That bundle can be delivered three ways: as a ZIP archive,
+as an unpacked directory, or as a remote prefix (for example an HTTP server supporting
+range requests, S3, FTP, or WebDAV). Nested directories within an mzPeak archive
+[MAY]{class="may-chip"} be used, but unless otherwise specified, all required members
+[MUST]{class="must-chip"} be stored at the root of the archive.
 
 ## ZIP archives
 
@@ -68,8 +69,8 @@ names of member files.
 There is no fixed order in which members are written to a ZIP archive, save that in the
 majority of cases members are written one at a time. As a consequence, the `mzpeak_index.json`
 file is usually written last, after all other members have been registered and written.
-This means that the entire mzPeak archive [MUST]{class="must-chip"} be completely written in order for it to
-be readable. This limitation may be revisited in the future to enable streaming.
+This means that the entire mzPeak archive can only be read after it is completely written.
+This limitation may be revisited in the future to enable streaming.
 
 An unpacked archive has no defined "order" as directories have platform and/or locale orderings
 that are independent of write order. Even more so, a ZIP archive produced by using the common
@@ -91,11 +92,11 @@ ZIP encryption [MUST NOT]{class="must-not-chip"} be used. ZIP encryption is wide
 inconsistently implemented. If additional files must be stored encrypted that are not already
 written in Parquet columns or key-value metadata, these proprietary files [SHOULD]{class="should-chip"} be stored
 encrypted at rest within the archive using whatever means the intended reader knows to use to decrypt
-them.
+them. Encryption does not show who wrote a file or whether it was changed, see [Provenance and Signing](../schemas/provenance.md).
 
 ## Reading remotely hosted archives
 
-When reading an mzPeak archive from a remote host, the hosting system must support retrieving an arbitrary
+When reading an mzPeak archive from a remote host, the hosting system needs to support retrieving an arbitrary
 range of bytes from a name. [HTTP Range Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests)
 are commonly supported by many production- and development-grade web servers, and this forms the basis for
 range requests for many object storage services like AWS S3 and other protocols that build upon HTTP like

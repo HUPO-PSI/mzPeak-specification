@@ -40,6 +40,7 @@ user metadata. For the conventions used in the normative text, see
 </figure>
 
 Typical members include:
+
 - **`mzpeak_index.json`** - definition of the files present in the archive,
   encoded as JSON. Resolving files by controlled terms is easier than matching
   file names. See [The Index File](../archive/index-file.md).

@@ -19,7 +19,7 @@ The data processing section is meant to describe a data processing pipeline, ass
               "name": "Conversion to mzML"
             }
           ],
-          "software_reference": "pwiz"
+          "software_id": "pwiz"
         },
         {
           "order": 2,
@@ -37,7 +37,7 @@ The data processing section is meant to describe a data processing pipeline, ass
               "name": "precursor recalculation"
             }
           ],
-          "software_reference": "superSecretTool3214"
+          "software_id": "superSecretTool3214"
         }
       ]
     }
@@ -78,7 +78,7 @@ falls back to the value in the primary metadata table for that entry, and if tha
 </figcaption>
 </figure>
 
-The data processing resolution order shown in the figure above demonstrates the process where each scope falls back to a higher level description.
+A reader determines the data processing method of an array from the first non-null value of: the `data_processing_id` of its array index entry or auxiliary array &rarr; the `data_processing_id` of the entity's metadata row; run.default_data_processing_id
 A data array may be processed in a specific way that is distinct from how the rest of its source entity was processed, such as when describing
 centroid and profile data processed with different software. A single spectrum might be processed differently than another, such as when applying
 one transformation to data from one mass analyzer and a different transformation to data acquired on another mass analyzer in hybrid instruments.
@@ -99,7 +99,7 @@ Care [SHOULD]{class="should-chip"} be taken to keep these values compare-able.
 ### data_processing_method
 <a name="data_processing_method"></a>
 
-Describes a single data processing pipeline that was used on an entity or data array. Analogous to <https://peptideatlas.org/tmp/mzML1.1.0.html#dataProcessingList>
+Describes a single data processing pipeline that was used on an entity or data array. Analogous to [https://peptideatlas.org/tmp/mzML1.1.0.html#dataProcessingList](https://peptideatlas.org/tmp/mzML1.1.0.html#dataProcessingList)
 
 **Type:** `object`
 
@@ -131,19 +131,19 @@ Describes a single step of data processing tied to a particular piece of softwar
 
 | Property | Type | Required | Description |
 |----------|------|:--------:|-------------|
-| `order` | `integer` | Yes | The order in which the step is applied in the data processing pipeline. Values [MUST]{class="must-chip"} be unique, ascending integers starting at 1. |
-| `software_reference` | `string` | Yes | The identifier for a software entry that performed this operation. This [MUST]{class="must-chip"} be a software_list[].id in the software list of the mzPeak archive. |
+| `order` | `integer` | Yes | The order in which the step is applied in the data processing pipeline. Values [MUST]{class=must-chip} be unique, ascending integers starting at 1. |
+| `software_id` | `string` | Yes | The identifier for a software entry that performed this operation. This [MUST]{class=must-chip} be a software_list[].id in the software list of the mzPeak archive. |
 | `parameters` | `array` of [`param`](param.md) | Yes | Additional parameters describing this data processing step denoting actions, parameters, and other descriptors. |
 
 #### Property Details
 
 **`order`** - `integer` *(required)*
 
-The order in which the step is applied in the data processing pipeline. Values [MUST]{class="must-chip"} be unique, ascending integers starting at 1.
+The order in which the step is applied in the data processing pipeline. Values [MUST]{class=must-chip} be unique, ascending integers starting at 1.
 
-**`software_reference`** - `string` *(required)*
+**`software_id`** - `string` *(required)*
 
-The identifier for a software entry that performed this operation. This [MUST]{class="must-chip"} be a software_list[].id in the software list of the mzPeak archive.
+The identifier for a software entry that performed this operation. This [MUST]{class=must-chip} be a software_list[].id in the software list of the mzPeak archive.
 
 **`parameters`** - `array` of [`param`](param.md) *(required)*
 

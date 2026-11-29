@@ -9,8 +9,8 @@ the right reader API.
 | `spectrum` | Mass spectra — entities occurring at a single point in time (or as close to that as framed or cycled acquisition allows), with a mass-related coordinate such as m/z or neutral mass. |
 | `chromatogram` | Measurements *over time*, e.g. chromatograms and, for now, diagnostic traces. |
 | `wavelength_spectrum` | Like `spectrum`, but the coordinate is an electromagnetic wavelength. Analyzers measuring wavelength are far more heterogeneous than mass analyzers. Time series over wavelength may instead be stored as `chromatogram` entries. |
-| `provenance`   | A cryptographic signature of components of the archive used for certifying that the content as written was attested to by an instrument known to its owner or vendor |
-| `proprietary`  | Entirely the purview of the writer (often an instrument vendor). Should be ignored unless the reader is for that vendor. |
+| `provenance`   | Optional cryptographic signatures of members of the archive |
+| `proprietary`  | Entirely the purview of the writer (often an instrument vendor). Readers [MAY]{class=may-chip} ignore members of this type. |
 | `other` | None of the above — something not yet covered by this living specification. |
 
 Any value outside this list is treated as `other`, but implementations [MUST]{class="must-chip"} preserve
@@ -44,3 +44,7 @@ existing entity types.
     Should the `chromatogram` entity type be renamed to something broader such as
     *traces*, now that diagnostic traces are moving to their own namespace? Left
     open. -->
+
+If applications define their own `entity_type` that is not added to this list,
+they [SHOULD]{class=should-chip} prefix them with `opt_` or some other proprietary prefix to prevent
+name collision.

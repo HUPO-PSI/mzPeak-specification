@@ -41,16 +41,17 @@ carefully for profile data.
 }
 ```
 
-This table uses the [metadata table](../layouts/metadata-tables.md) layout. It mirrors the [spectrum metadata](spectra.md#spectrum-metadata-spectra_metadataparquet)
+This table uses the [metadata table](../layouts/metadata-tables.md) layout. It mirrors the [spectrum metadata](spectra.md#spectrum-metadata-spectra_metadataparquet), using a subset of the columns shown here.
 schema.
 
 - **`index`** (uint64) - ascending 0-based index, incrementing by 1 per entry,
   [SHOULD]{class="should-chip"} be time-sorted. Primary key.
-- **`id`** (string) - the "nativeID" string, per a [native identifier format](http://purl.obolibrary.org/obo/MS_1000767). Not all vendors use the same schema for MS and non-MS spectra.
+- **`id`** (string) - the "nativeID" string, per a [native identifier format](http://purl.obolibrary.org/obo/MS_1000767), if available
+                      or an uncontrolled string. Not all vendors use the same schema for MS and non-MS spectra.
 - **`time`** (float64) - the data-acquisition start time. [SHOULD]{class="should-chip"} be
   replicated from the `scans` table for simpler filtering; for a spectrum
   with multiple scans it [SHOULD]{class="should-chip"} be the minimum value if the run is in
-  acquisition-time order. The time unit [MUST]{class="must-chip"} be [minutes](http://purl.obolibrary.org/obo/UO_0000031)
+  acquisition-time order. The time unit [MUST]{class="must-chip"} be [UO:0000031|minute](http://purl.obolibrary.org/obo/UO_0000031).
 - **`data_processing_id`** (string) - the `id` of a `data_processing` that governs this spectrum if it differs from
   `run.default_data_processing_id`; `null` otherwise. This applies to how spectrum properties were calculated.
   Data arrays for this spectrum inherit these as well unless they specify a data processing method in the
@@ -66,7 +67,7 @@ schema.
     - [`base_peak_intensity (MS:1000505)`](http://purl.obolibrary.org/obo/MS_1000505)
 - [MAY]{class="may-chip"} supply a child of [`MS:1000499`](http://purl.obolibrary.org/obo/MS_1000499) (spectrum attribute) one or more times - e.g.
     - [`spectrum_title (MS:1000796)`](http://purl.obolibrary.org/obo/MS_1000796).
-- [`spectra_combination (MS:1000570)`](http://purl.obolibrary.org/obo/MS_1000570) (CURIE string) - how multiple scans were combined to construct this spectrum. [MUST]{class="must-chip"} be a child term of [`MS:1000570|spectra combination`](http://purl.obolibrary.org/obo/MS_1000570) such as [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795) or [`MS:1000571|sum of spectra`](http://purl.obolibrary.org/obo/MS_1000571). If this column is absent, this value [SHOULD]{class="should-chip"} be assumed to be [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795).
+- [`spectra_combination (MS:1000570)`](http://purl.obolibrary.org/obo/MS_1000570) (CURIE string) - how multiple scans were combined to construct this spectrum. [MUST]{class="must-chip"} be a child term of [`MS:1000570|spectra combination`](http://purl.obolibrary.org/obo/MS_1000570) such as [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795) or [`MS:1000571|sum of spectra`](http://purl.obolibrary.org/obo/MS_1000571). If this column is absent or `null`, readers [MUST]{class=must-chip} treat this value as [`MS:1000795|no combination`](http://purl.obolibrary.org/obo/MS_1000795).
 
 
 ## Wavelength spectrum scan metadata - `wavelength_spectra_metadata_scans.parquet`
@@ -90,7 +91,7 @@ A scan or acquisition from the original raw file used to create a spectrum.
 - **`instrument_configuration_id`** (integer) - the `instrument_configuration`
   governing this scan referenced by `id`.
 - [**`scan_start_time`**](http://purl.obolibrary.org/obo/MS_1000016) (float64) - The [scan start time](http://purl.obolibrary.org/obo/MS_1000016)
-  denotes the time that an analyzer started a scan, relative to the start of the run.
+  denotes the time that an analyzer started a scan, relative to the start of the run. The time unit [MUST]{class="must-chip"} be [UO:0000031|minute](http://purl.obolibrary.org/obo/UO_0000031).
 - **`parameters`** (list).
 - **`scan_windows`** (list) - the list of windows in the main axis (wavelength array usually) that were acquired in this scan. This [SHOULD]{class="should-chip"} be an empty list if no window metadata was stored.
   - (group)

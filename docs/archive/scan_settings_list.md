@@ -1,12 +1,12 @@
 # mzPeak metadata scan settings list
 
-The list of scan settings pre-configuring acquisition settings. Analogous to <https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettingsList>
+The list of scan settings pre-configuring acquisition settings. Analogous to [https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettingsList](https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettingsList)
 
 ## Use cases
 
 This is primarily used for high-level configuration of data-independent acquisition strategies like SWATH or targeted MS.
 Additionally used for imaging MS to define the spatial scanning parameters. These settings are associated with the rest of
-the data in the archive through a link to an [instrument configuration](../instrument_configuration/).
+the data in the archive through a link to an [instrument configuration](instrument_configuration).
 
 ### Targeted MS
 
@@ -90,7 +90,7 @@ rather than scanning all unique entries in the [spectrum precursor table](../sch
 
 ### Imaging MS
 
-An imaging archive describes its pixel grid in the `parameters` list of one [`scan_settings`](#scan_settings) entry. The [Imaging profile](../profiles/imaging.md#grid-geometry) states which terms are required.
+An imaging archive describes its pixel grid in the `parameters` list of one [`scan_settings`](#scan_settings) entry. The [Imaging profile](../profiles/imaging.md#pixel-grid-geometry) states which terms are required.
 
 ```json
 {
@@ -147,7 +147,7 @@ An imaging archive describes its pixel grid in the `parameters` list of one [`sc
       "value": 100.0
     }
   ],
-  "source_file_references": [],
+  "source_file_ids": [],
   "targets": []
 }
 ```
@@ -163,7 +163,7 @@ An imaging archive describes its pixel grid in the `parameters` list of one [`sc
 ### scan_settings
 <a name="scan_settings"></a>
 
-Description of the acquisition settings of the instrument prior to the start of the run. Analogous to <https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettings>
+Description of the acquisition settings of the instrument prior to the start of the run. Analogous to [https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettings](https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettings)
 
 **Type:** `object`
 
@@ -172,7 +172,7 @@ Description of the acquisition settings of the instrument prior to the start of 
 | Property | Type | Required | Description |
 |----------|------|:--------:|-------------|
 | `id` | `string` | Yes | The unique identifier for this scan settings configuration amongst all scan settings in this file. |
-| `source_file_references` | `array` of `string` | No | A reference to a source file id defined in the archive's file description that include the acquisition settings such as an instrument method file or target list. |
+| `source_file_ids` | `array` of `string` | No | A reference to a source file id defined in the archive's file description that include the acquisition settings such as an instrument method file or target list. |
 | `targets` | `array` of [`target`](#target) | No | A list of targeted ions or intervals on an inclusion list. |
 | `parameters` | `array` of [`param`](param.md) | Yes | Additional parameters describing the scan settings. |
 
@@ -182,7 +182,7 @@ Description of the acquisition settings of the instrument prior to the start of 
 
 The unique identifier for this scan settings configuration amongst all scan settings in this file.
 
-**`source_file_references`** - `array` of `string` *(optional)*
+**`source_file_ids`** - `array` of `string` *(optional)*
 
 A reference to a source file id defined in the archive's file description that include the acquisition settings such as an instrument method file or target list.
 
@@ -205,9 +205,14 @@ Additional parameters describing the scan settings.
 
 | Property | Type | Required | Description |
 |----------|------|:--------:|-------------|
+| `id` | `string` | No | A unique identifier for this target, amongst all other targets in this file. |
 | `parameters` | `array` of [`param`](param.md) | Yes | Additional parameters describing this target. |
 
 #### Property Details
+
+**`id`** - `string` *(optional)*
+
+A unique identifier for this target, amongst all other targets in this file.
 
 **`parameters`** - `array` of [`param`](param.md) *(required)*
 

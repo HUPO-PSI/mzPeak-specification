@@ -32,7 +32,7 @@
       "type": "object",
       "description": "Describes a single step of data processing tied to a particular piece of software.",
       "required": [
-        "order", "software_reference", "parameters"
+        "order", "software_id", "parameters"
       ],
       "properties": {
         "order": {
@@ -40,7 +40,7 @@
           "minimum": 1,
           "description": "The order in which the step is applied in the data processing pipeline. Values **MUST** be unique, ascending integers starting at 1."
         },
-        "software_reference": {
+        "software_id": {
           "type": "string",
           "description": "The identifier for a software entry that performed this operation. This **MUST** be a software_list[].id in the software list of the mzPeak archive.",
           "x-references": "software"

@@ -31,7 +31,7 @@ When handling an instrument with multiple mass analyzers like an [MS:1003971|ion
             "parameters": [
             {
                 "accession": "MS:1000079",
-                "name": "fourier transform ion cyclotron resonance mass spectrometer"
+                "name": "fourier transform ion cyclotron resonance"
             }
             ]
         },
@@ -58,7 +58,7 @@ When handling an instrument with multiple mass analyzers like an [MS:1003971|ion
             "value": "SN06061F"
         }
         ],
-        "software_reference": "Xcalibur"
+        "software_id": "Xcalibur"
         },
         {
         "components": [
@@ -109,12 +109,35 @@ When handling an instrument with multiple mass analyzers like an [MS:1003971|ion
             "value": "SN06061F"
             }
         ],
-        "software_reference": "Xcalibur"
+        "software_id": "Xcalibur"
         }
     ]
     ```
 
-### Repeated component types
+## Component Typing
+
+Each [`component`](#component)'s parameter list [MUST]{class=must-chip} contain at least one [`param`](param.md) from a tree controlled by
+its `component_type` property:
+
+- `analyzer`:
+    - 1  [`MS:1000443|mass analyzer type`](http://purl.obolibrary.org/obo/MS_1000443)
+    - 0+ [`MS:1000480|mass analyzer attribute`](http://purl.obolibrary.org/obo/MS_1000480).
+- `detector`:
+    - 1  [`MS:1000026|detector type`](http://purl.obolibrary.org/obo/MS_1000026)
+    - 0+ [`MS:1000481|detector attribute`](http://purl.obolibrary.org/obo/MS_1000481)
+    - 0+ [`MS:1000027|detector acquisition mode`](http://purl.obolibrary.org/obo/MS_1000027)
+- `ionsource`:
+    - 1 [`MS:1000008|ionization type`](http://purl.obolibrary.org/obo/MS_1000008)
+    - 0+ [`MS:1000007|inlet type`](http://purl.obolibrary.org/obo/MS_1000007)
+    - 0+ [`MS:1001941|electrospray supply type`](http://purl.obolibrary.org/obo/MS_1001941)
+    - 0+ [`MS:1001933|source sprayer`](http://purl.obolibrary.org/obo/MS_1001933)
+    - 0+ [`MS:1001931|source interface`](http://purl.obolibrary.org/obo/MS_1001931)
+    - 0+ [`MS:1000482|source attribute`](http://purl.obolibrary.org/obo/MS_1000482)
+    - 0+ [`MS:1001937|sample plate`](http://purl.obolibrary.org/obo/MS_1001937)
+    - 0+ [`MS:1002039|inlet attribute`](http://purl.obolibrary.org/obo/MS_1002039)
+
+
+### Repeated Component Types
 
 Many instruments have multiple analyzers that process ions in tandem like triple-quadrupole instruments, or which
 use a quadrupole as a mass filter before another mass analyzer like a time-of-flight mass analyzer. These instruments

@@ -234,8 +234,8 @@ the loss of precision is substantial.
 This uses the MS-Numpress linear-prediction method
 ([10.1074/mcp.O114.037879](https://www.mcponline.org/article/S1535-9476(20)33083-8/fulltext))
 to compress the chunk values as raw bytes. Numpress produces a buffer of an
-8-byte fixed point, a 4-byte value 0, a 4-byte value 1, and then 1 or 2-byte residuals
-for all subsequent values. The array is therefore, by definition, not align-able
+8-byte fixed point, a 4-byte value 0, a 4-byte value 1, and then a variable number of half-byte
+residuals for all subsequent values. The array is therefore, by definition, not align-able
 to a 4- or 8-byte type. It also has no concept of nullity, which makes it
 **incompatible with [null marking](signal-data.md#null-marking)**.
 
@@ -248,7 +248,7 @@ Its array-index entry [MUST]{class="must-chip"} have `buffer_format` `chunk_tran
 same array type, array name, data type, unit, and data-processing ID as the
 `_chunk_values` column. The `transform` field [MUST]{class="must-chip"} be `MS:1002312`. The
 `_chunk_values` column for rows with its main axis encoded with MS-Numpress linear encoding
-should be an empty list.
+[MUST]{class=must-chip} be an empty list.
 
 !!! note
     The start point is *included* in the encoded values array, it is a specific
@@ -295,8 +295,8 @@ optional group <array_name>_grid {
 
 The `grid_type` column in the group is a string that contains the CV term CURIE for the model type deriving
 from `MS:1003822|grid coordinate interpolation`, telling the reader how to use the other columns.  Currently,
-there are two "open" grid model types, [`MS:1003824|linear grid interpolation`](http://purl.obolibrary.org/obo/MS_1003824)
-which uses a scaled simple least squares model and [`MS:1003825|square root grid interpolation`](http://purl.obolibrary.org/obo/MS_1003825)
+there are two "open" grid model types, [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824)
+which uses a scaled simple least squares model and [`MS:1003825|square root grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003825)
 which does the same, but using the square root of real coordinates. The latter is a better theoretical fit for
 time-of-flight mass analyzers, though it often lacks essential parameters from the hardware to be as accurate as
 vendor proprietary models. There are provisions for adding vendor models or approximations of them to the
@@ -341,12 +341,12 @@ prediction` while still being smaller.
 
 ??? example "A worked example"
 
-    The equations for [`MS:1003824|linear grid interpolation`](http://purl.obolibrary.org/obo/MS_1003824) are given
-    with coefficients intercept $a$, slope $b$ and scale $s$:
+    The equations for [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824) are given
+    with coefficients intercept $a$, slope $b$ and scale $c$ stored as `[b, a, c]` as in the definition MS:1003824:
 
-    *from index*: $f(i) = (a + b × i)×(1/s)$
+    *from index*: $f(i) = (a + b × i)×(1/c)$
 
-    *to index*: $g(v) = (v × s - a)×(1/b)$
+    *to index*: $g(v) = (v × c - a)×(1/b)$
 
     or in Python
 
@@ -374,11 +374,11 @@ prediction` while still being smaller.
     ```
 
 
-    Given $a=95.0$, $b=3.75e-7$ and $s=1.0$ the index `2190583200` maps to the coordinate `916.4687` using
+    Given $a=95.0$, $b=3.75e-7$ and $c=1.0$ the index `2190583200` maps to the coordinate `916.4687` using
     the *from index* equation, $(95.0 + 2190583200×3.75e-7)×(1/1)$. Conversely, the *to index* equation, $(916.4687×1 - 95.0)/3.75e-7$
     translates to the floating point number `2190583200.0` and truncates to the integer `2190583200`, reversing the transformation.
 
-    The model [`MS:1003824|linear grid interpolation`](http://purl.obolibrary.org/obo/MS_1003824) can be learned from the raw
+    The model [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824) can be learned from the raw
     data directly using simple linear regression:
 
     ```python

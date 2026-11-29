@@ -13,13 +13,13 @@
     "instrument_configuration": {
       "type": "object",
       "description": "Describes a single instrument configuration that was used. Analogous to https://peptideatlas.org/tmp/mzML1.1.0.html#instrumentConfiguration",
-      "required": ["id", "components", "parameters", "software_reference"],
+      "required": ["id", "components", "parameters", "software_id"],
       "properties": {
         "components": {
           "type": "array",
           "items": { "$ref": "#/definitions/component" }
         },
-        "software_reference": {
+        "software_id": {
           "type": "string",
           "description": "The identifier for a software that was associated with the data acquisition process. This **MUST** be a software_list[].id in the software list of the mzPeak archive.",
           "x-references": "software"
@@ -36,7 +36,7 @@
           },
           "description": "Additional parameters describing this configuration, like the instrument model and serial number"
         },
-        "scan_settings_reference": {
+        "scan_settings_id": {
           "type": ["string", "null"],
           "description": "The identifier for a scan settings that was associated with this instrument configuration. If present, this **MUST** be a scan_settings_list[].id in the scan settings list of the mzPeak archive.",
           "default": null,
@@ -56,14 +56,14 @@
         "order": {
           "type": "integer",
           "minimum": 1,
-          "description": "The order in which the analytes travels through the component. Values **MUST** be unique, ascending integers starting at 1."
+          "description": "The order in which the analytes travel through the components. Values **MUST** be unique, ascending integers starting at 1."
         },
         "parameters": {
           "type": "array",
           "items": {
             "$ref": "https://raw.githubusercontent.com/HUPO-PSI/mzPeak-specification/refs/heads/main/schema/param.json"
           },
-          "description": "Additional parameters describing this component, like the particular hardware type or components"
+          "description": "Additional parameters describing this component, like the particular hardware type or components."
         }
       }
     }

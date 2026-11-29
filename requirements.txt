@@ -14,3 +14,5 @@ check-jsonschema
 
 # For semantic validation
 psims
+
+pypdf>=6

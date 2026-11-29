@@ -45,7 +45,7 @@
             },
             "location": {
                 "type": "string",
-                "description": "The path to the source file, URI encoded. This includes file:// protocol for local files as well as those accessed over file system mount points and UNC paths."
+                "description": "The URI of the directory that contains the source file. This includes file:// protocol for local files as well as those accessed over file system mount points and UNC paths."
             },
             "parameters": {
                 "type": "array",
@@ -61,20 +61,12 @@
       "description": "A person or entity that is responsible for some portion of the data or processing that resulted in this archive. Analogous to https://peptideatlas.org/tmp/mzML1.1.0.html#contact",
       "required": ["parameters"],
       "properties": {
-        "contact_name": {
-          "type": "string",
-          "description": "The name of the contact person. This is equivalent to and **MUST** be used instead of `MS:1000586|contact name` (http://purl.obolibrary.org/obo/MS_1000586)"
-        },
-        "contact_affiliation": {
-          "type": "string",
-          "description": "The home institute of the contact person. This is equivalent to and **MUST** be used instead of `MS:1000590|contact affiliation` (http://purl.obolibrary.org/obo/MS_1000590)"
-        },
         "parameters": {
           "type": "array",
           "items": {
             "$ref": "https://raw.githubusercontent.com/HUPO-PSI/mzPeak-specification/refs/heads/main/schema/param.json"
           },
-          "description": "Parameters describing the contact, such as name, organization, email, website, or address."
+          "description": "Parameters describing the contact, such as name, organization, email, website, or address. **MUST** contain a descendant of [`MS:1000585|contact attribute`](http://purl.obolibrary.org/obo/MS_1000585) one or more times."
         }
       }
     }

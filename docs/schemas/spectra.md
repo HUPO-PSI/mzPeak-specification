@@ -100,6 +100,7 @@ This table uses the [metadata table](../layouts/metadata-tables.md) layout.
   as in mzML. If multiple sources are mixed in a file, this parsing may instead be resolved by considering the
   source file from the paired `scan.spectrum_reference`'s source file, or in the event the spectrum is an average
   across multiple runs with different schemas, no nativeID schema may be applicable.
+  If no source files are present, this identifier is free text.
 - **`time`** (float64) - the data-acquisition start time. [SHOULD]{class="should-chip"} be
   replicated from the parallel `scan` facet for simpler filtering; for a spectrum
   with multiple scans it [SHOULD]{class="should-chip"} be the minimum value if the run is in
@@ -192,8 +193,8 @@ A scan or acquisition from the original raw file used to create a spectrum.
   entry; uniquely identifies a scan, especially with multiple scans per spectrum
   (summing/averaging), chained together to form ion mobility frames while preserving the original data.
 - **`spectrum_reference`** (string) - another spectrum corresponding to this
-  scan. For local spectra, its `id`; for *external* sources, a
-  [USI](https://www.psidev.info/usi) [SHOULD]{class="should-chip"} be used. For unpublished
+  scan, `null` otherwise. For local spectra, its `id`; for *external*
+  sources, a [USI](https://www.psidev.info/usi) [SHOULD]{class="should-chip"} be used. For unpublished
   collections, use `USI000000` as the collection identifier with the `id` of a
   source file in `file_description.source_files`. This might happen when summing and
   averaging spectra to improve signal quality (e.g. building a consensus spectrum), or
@@ -201,7 +202,7 @@ A scan or acquisition from the original raw file used to create a spectrum.
   If the spectrum is not known, but the source file is, the `id` may be omitted.
 - [**`scan_start_time`**](http://purl.obolibrary.org/obo/MS_1000016) (float64) - The [scan start time](http://purl.obolibrary.org/obo/MS_1000016)
   denotes the time that an analyzer started a scan, relative to the start of the run. Its unit [MUST]{class="must-chip"} be [`UO:0000031|minute`](http://purl.obolibrary.org/obo/UO_0000031).
-- **`instrument_configuration_id`** (integer) - the `instrument_configuration` governing this scan referenced by `id`.
+- **`instrument_configuration_id`** (uint32) - the `instrument_configuration` governing this scan referenced by `id`.
 - **`parameters`** (list) - controlled or uncontrolled parameters; see
   [the parameters list](../layouts/metadata-tables.md#the-parameters-list).
 - **`ion_mobility_value`** (float64) - optional ion-mobility measurement for this
@@ -213,7 +214,7 @@ A scan or acquisition from the original raw file used to create a spectrum.
     - [`scan_window_lower_limit` (MS:1000501)](http://purl.obolibrary.org/obo/MS_1000501) (float32) - The lower m/z bound of a mass spectrometer scan window.
     - [`scan_window_upper_limit` (MS:1000500)](http://purl.obolibrary.org/obo/MS_1000500) (float32) - The upper m/z bound of a mass spectrometer scan window.
 - **`position_x`** (`IMS:1000050`), **`position_y`** (`IMS:1000051`), **`position_z`**
-  (`IMS:1000052`) (integer) - the pixel position of this scan in an imaging archive. The
+  (`IMS:1000052`) (uint64) - the pixel position of this scan in an imaging archive. The
   [Imaging profile](../profiles/imaging.md#pixel-positions) requires `position_x` and `position_y`.
 - [MAY]{class="may-chip"} supply children of
   [`MS:1000503`](http://purl.obolibrary.org/obo/MS_1000503) (scan attribute),

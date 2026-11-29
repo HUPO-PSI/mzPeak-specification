@@ -146,7 +146,7 @@ efficiency.
 When a chunk starts or ends on a `null`, use the nearest non-`null` value in the chunk for that boundary coordinate. If a chunk encoding
 indicates that the start point is not included in the `chunk_values` array, it refers specifically to the value used for `chunk_start`. In this
 case, seeing a `chunk_values` array that starts with a `null` indicates to the reader that the `chunk_start` is the *second* value in the array
-since there **MUST NOT** be a run of more than two `null`s and the chunking algorithm splits null pairs at boundaries.
+since there [MUST NOT]{class=must-chip} be a run of more than two `null`s and the chunking algorithm splits null pairs at boundaries.
 
 ## Chunk encodings
 

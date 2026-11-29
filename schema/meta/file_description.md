@@ -10,6 +10,10 @@ This may also cover acquisition methods [MS:1003213|mass spectrometry acquisitio
 
 The `file_description.source_files` array of [`source_file`](#source_file) lists all of the component files that were used to build this file. For many run formats, that would be a single file, or it might be many files for instruments that write directories like [MS:1001509|Agilent MassHunter format](http://purl.obolibrary.org/obo/MS_1001509) or that use an anchor file like [MS:1000562|ABI WIFF format](http://purl.obolibrary.org/obo/MS_1000562). Each file's checksum [SHOULD]{class="should-chip"} be recorded so that it is possible to verify that all input files are the same for equivalent reconstruction. As in mzML, these source file checksums [MAY]{class="may-chip"} be any term derived from [MS:1000561|data file checksum type](http://purl.obolibrary.org/obo/MS_1000561) (MD5, SHA-1, SHA-256). The file index's entries separately use SHA-512 as dictated by this specification.
 
+If writing simulated data and there is no instrument-derived source file, the writer [SHOULD]{class=should-chip} treat the parameters of the simulator as the source file
+with file format [`MS:1000740|parameter file`](http://purl.obolibrary.org/obo/MS_1000740). Hashing all the source parameters and the program version can then
+be used to recognize simulations using equivalent starting conditions. This also allows simulated data to encode a [`MS:1000767|native spectrum identifier format`](http://purl.obolibrary.org/obo/MS_1000767) if appropriate.
+
 When converting derived files, they [SHOULD]{class="should-chip"} be included in the list as additional source files. a derived file is any intermediate
 file that the raw data was converted into before being converted into a different format, e.g. in `small.RAW` -> `small.mzML` -> `small.mzPeak`,
 `small.mzML` is a derived file, converted from `small.RAW`. It should be tracked in `file_description.source_files` when converting `small.mzML` to

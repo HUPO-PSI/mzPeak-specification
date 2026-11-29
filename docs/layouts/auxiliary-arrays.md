@@ -138,7 +138,7 @@ entire Parquet file receives. Their `compression` field [MUST]{class=must-chip} 
 if no compression is applied prior to the compression Parquet applies to the `auxiliary_arrays.list.item.data.list.item` column.
 To apply a specific compression algorithm such as one of the MS-Numpress encodings to the data of a single entry *before* it
 is compressed by Parquet, the writer [MUST]{class=must-chip} set the `compression` field for that entry to the appropriate controlled
-vocabulary term descending from [`MS:1000572|binary compression type`](http://purl.obolibrary.org/obo/MS_1000572)
+vocabulary term descending from [`MS:1000572|binary data compression type`](http://purl.obolibrary.org/obo/MS_1000572)
 and store the compressed bytes in the `data` column. Keep in mind that Parquet only sees the raw bytes,
 not the native type of the data stored in the array, so it cannot properly use encodings to make the
 data more compressible.

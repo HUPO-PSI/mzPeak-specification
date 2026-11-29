@@ -54,7 +54,7 @@ This is the primary metadata table for mass spectra. There is an `index` column 
 This is a secondary metadata file, it has `source_index` column. This identifies the `index` value of the `spectrum` row in the table above in [Example 1](#example-1-entity_typespectrum-data_kindmetadata). It has a second key, `precursor_index` denoting the index of the precursor spectrum that the selected ion was isolated in. When there is only one selected ion per spectrum, this will look unique, but this isn't guaranteed!
 
 <div class="wide-table" markdown>
-|   source_index |   precursor_index | selected_ion_index |   selected_ion_mz |   charge_state |        intensity |   ion_mobility_value | ion_mobility_type   | parameters   |
+|   source_index |   precursor_index | selected_ion_index |   selected_ion_mz |   charge_state |   peak_intensity |   ion_mobility_value | ion_mobility_type   | parameters   |
 |---------------:|------------------:|------------------:|------------------:|---------------:|-----------------:|---------------------:|:--------------------|:-------------|
 |              2 |                 1 |                 0 |           810.789 |            null |      1.99404e+06 |                  null |                null | []           |
 |              3 |                 1 |                 1 |           837.345 |            null | 999937           |                  null |                null | []           |

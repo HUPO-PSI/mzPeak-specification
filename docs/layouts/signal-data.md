@@ -224,9 +224,10 @@ spacing model stored in `polynomial_delta_coordinate_interpolation_parameters` d
 is provided in the chunked layout.
 
 A *zero run* is a sequence of three or more zero values, reduced to just its
-first and last positions. Runs at the start or end of arrays keep only the first position.
-Zero runs can be very long and, outside of scenarios that assume a complete coordinate grid,
-provide no value. If a zero run needs to be reconstructed beyond the flanking points, the
+first and last positions. Runs at the start of an array keep only the last position,
+runs at the end of an array keep only the first position, and an array of only zeros keep no
+positions. Zero runs can be very long and, outside of scenarios that assume a complete coordinate
+grid, provide little value. If a zero run needs to be reconstructed beyond the flanking points, the
 same method used for filling [null-marked](#null-marking) values can extend the run.
 
 ??? example "Python — finding the positions that are *not* part of a zero run"

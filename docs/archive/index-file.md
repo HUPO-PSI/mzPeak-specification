@@ -500,6 +500,10 @@ archive [MUST]{class="must-chip"} be listed in its `files` array.
             "order": 2,
             "parameters": [
               {
+                "accession": "MS:1000530",
+                "name": "file format conversion"
+              },
+              {
                 "accession": "MS:1001885",
                 "name": "command-line parameters",
                 "value": "-p -c -y -z -u small.mzML -o small.chunked.mzpeak"

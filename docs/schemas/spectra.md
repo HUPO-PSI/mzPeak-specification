@@ -264,9 +264,12 @@ see below.
      identifier with the `id` of a source file in `file_description.source_files`.
 - **`isolation_window`** (group) - the isolation/selection window.
     - **`parameters`** (list) - controlled or uncontrolled parameters; see [the parameters list](../layouts/metadata-tables.md#the-parameters-list).
-    - [MUST]{class="must-chip"} supply children of [`MS:1000792`](http://purl.obolibrary.org/obo/MS_1000792) (isolation-window
+    - [SHOULD]{class="should-chip"} supply children of [`MS:1000792`](http://purl.obolibrary.org/obo/MS_1000792) (isolation-window
       attribute) one or more times; promote to columns when available - e.g. isolation-window target m/z, lower offset, upper offset.
       If isolation window is absent or undefined, leave all columns `null`.
+      A precursor row has an isolation window, and the CvMapping rules for it apply, when any column of its `isolation_window` group,
+      `parameters` included, holds a value that is not `null`; an empty `parameters` list, or `false` in a boolean column whose
+      [column mapping](../layouts/metadata-tables.md#column-mapping) sets `term_marker`, counts as `null`.
         - [`isolation_window_target` (MS:1000827)](http://purl.obolibrary.org/obo/MS_1000827)
         - [`isolation_window_lower_offset` (MS:1000828)](http://purl.obolibrary.org/obo/MS_1000828)
         - [`isolation_window_upper_offset` (MS:1000829)](http://purl.obolibrary.org/obo/MS_1000829)

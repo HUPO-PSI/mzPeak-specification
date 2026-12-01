@@ -183,7 +183,7 @@ not mentioned further down the table, thus encountered earlier in the iteration 
 3. Extract `signerInformation` from the CMS message and locate the issuing signer. The signer's `digestAlgorithm`
    [MUST]{class="must-chip"} be SHA-512 and the `signatureAlgorithm` [MUST]{class="must-chip"}
    be one of the supported signature algorithms listed [above](#accepted-signatures) and the signature algorithm parameters
-   [MUST]{class="must-chip"} be absent or empty. For the SHA-512 digest identifier, algorithm parameters [MUST]{class="must-chip"} be
+   [MUST]{class="must-chip"} be absent. For the SHA-512 digest identifier, algorithm parameters [MUST]{class="must-chip"} be
    absent or `NULL` per [RFC 5754 section 2](https://www.rfc-editor.org/rfc/rfc5754.html#section-2).
 4. Find the `SignedData` certificate whose `sid` matches the issuer and serial number or subject key identifier of the issuing signer and
    extract the public key for that certificate. All other certificates in `SignedData` are treated as intermediate

@@ -31,6 +31,40 @@ The format has benefited from discussion and feedback at HUPO-PSI meetings and o
 the mailing list, including contributions on imaging MS, ion mobility, vendor
 integration, and the reference implementations.
 
+<!--
+Initial harvest from emails
+
+Peter Jones
+: <peter.jones@uni-tuebingen.de>
+
+Stanislav Bashkyrtsev
+: <stanislav.bashkyrtsev@elsci.io>
+
+Timo Sachsenberg
+: <timo.sachsenberg@uni-tuebingen.de>
+
+Filip Rumenovski
+: <filip.rumenovski@wayne.edu>
+
+Jim H. Shofstahl
+: <jim.shofstahl@mindspring.com>
+
+Ralf Gabriels
+:  <Ralf.Gabriels@ugent.be>
+
+Joshua Charkow
+: <joshua.charkow@mail.utoronto.ca>
+
+Dirk Winkelhardt
+: <dirk.winkelhardt@ruhr-uni-bochum.de>
+
+Mathias Wilhelm
+: <mathias.wilhelm@tum.de>
+
+julian.uszkoreit@rub.de
+: <julian.uszkoreit@rub.de> -->
+
+
 !!! note "Contributor list in progress"
     A full contributor acknowledgement will be compiled from the mailing list and
     meeting participants.

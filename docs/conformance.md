@@ -57,6 +57,8 @@ A conformant reader [MUST]{class="must-chip"}:
 
 ## Validation
 
+The following validation checks are performed by a semantic and structural validator at [https://www.mzpeak.org/validator/](https://www.mzpeak.org/validator/).
+
 **Syntactic.** A conformant archive [MUST]{class="must-chip"} satisfy:
 
 - `mzpeak_index.json` and JSON metadata [MUST]{class="must-chip"} validate against the `schema/` JSON Schemas.

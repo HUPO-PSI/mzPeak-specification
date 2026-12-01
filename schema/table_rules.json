@@ -129,10 +129,10 @@
     },
 
     {
-      "id": "precursor_isolationwindow_may",
+      "id": "precursor_isolationwindow_should",
       "scope_path": "/spectrum/precursors[]/isolation_window",
       "cv_element_path": "/spectrum/precursors[]/isolation_window/parameters[]/accession",
-      "requirement_level": "MAY",
+      "requirement_level": "SHOULD",
       "cv_terms_combination_logic": "AND",
       "cv_terms": [
         { "cv_identifier_ref": "MS", "term_accession": "MS:1000792", "term_name": "isolation window attribute",
@@ -193,10 +193,10 @@
     },
 
     {
-      "id": "chromatogram_precursor_isolationwindow_may",
+      "id": "chromatogram_precursor_isolationwindow_should",
       "scope_path": "/chromatogram/precursor/isolation_window",
       "cv_element_path": "/chromatogram/precursor/isolation_window/parameters[]/accession",
-      "requirement_level": "MAY",
+      "requirement_level": "SHOULD",
       "cv_terms_combination_logic": "AND",
       "cv_terms": [
         { "cv_identifier_ref": "MS", "term_accession": "MS:1000792", "term_name": "isolation window attribute",

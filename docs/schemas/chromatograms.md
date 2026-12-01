@@ -86,6 +86,10 @@ this table will be empty or absent. Its schema is identical to the [spectrum pre
 save that everywhere a precursor is referred to, it refers to a `chromatogram`, not a `spectrum` so `precursor_index` is
 a `chromatogram.index`, not a `spectrum.index`, and `precursor_id` is a `chromatogram.id` instead of a `spectrum.id`. Because a chromatogram is rarely derived
 from another chromatogram, `precursor_index` and `precursor_id` are normally `null`; they are kept so both tables share one schema.
+Unlike for spectra, in `activation` the writer [MAY]{class="may-chip"} supply [`MS:1000044`](http://purl.obolibrary.org/obo/MS_1000044) (dissociation method) or a child,
+one or more times, and `ms_level` [MAY]{class="may-chip"} be written whether or not `precursor_index` is `null`. For a chromatogram, `ms_level` is the MS level
+of the ions from which the precursor ion was selected (for a spectrum, the MS level of its precursor spectrum), e.g. `1` for the Q1 precursor of a selected
+reaction monitoring (SRM) chromatogram.
 
 
 

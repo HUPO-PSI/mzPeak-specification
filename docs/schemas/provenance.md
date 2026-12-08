@@ -1,7 +1,7 @@
 # Provenance and Signing
 
 mzPeak includes an *optional* common mechanism for verifying the provenance of an archive using public key cryptography.
-A writer [MAY]{class="may-chip"} produce SHA-512 digests of member files and sign them with a private key
+A writer [MAY]{class="may-chip"} produce SHA-512 digests of member files, as the [Digest Process](#digest-process) defines them, and sign them with a private key
 controlled by the source instrument or other authorized data producer. The signed digest is then stored along
 with the associated public key in [Cryptographic Message Syntax (CMS)](https://datatracker.ietf.org/doc/html/rfc5652/) as
 [Distinguished Encoding Rules (DER)](https://en.wikipedia.org/wiki/X.690#DER_encoding) binary, described below.
@@ -61,21 +61,21 @@ mzPeak archive verifying software [MUST]{class="must-chip"} report which members
 
 The signature table has the following layout
 
-- **`index`** (uint64): the ascending 0-based index, incrementing by 1 per entry. Primary key for the `provenance` table.
+- **`index`** (uint64): the index, which [MUST]{class="must-chip"} equal the row's 0-based position in the table, counting rows in the order in which they are stored. Primary key for the `provenance` table.
 - **`filename`** (string): the name of the file entry this signature came from or the special token `"*"` denoting a glob node, see below [Glob Nodes](#glob-nodes). File names that involve path traversal via `..` [MUST]{class="must-chip"} be rejected.
 - **`row_group`** (uint64, optional): for Parquet files, the row group index that a particular column chunk belongs to.
 - **`column`** (uint64, optional): for Parquet files, the column index that a particular column chunk belongs to.
 - **`path`** (string, optional): for Parquet files, the dotted path in the Parquet schema for this column.
 - **`offset`** (uint64, optional): for Parquet files, the offset into the raw byte stream this column begins at. When `null`, the offset is 0.
 - **`length`** (uint64, optional): for Parquet files, the number of bytes to read. When `null`, the length is the length of the entire file.
-- **`signature`** (binary): the digest of the bytes from `filename`, either in total or only a segment using SHA-512 and signed in CMS DER.
+- **`signature`** (binary): the SHA-512 digest that the [Digest Process](#digest-process) computes for this row, signed in CMS DER.
 
 When signing an archive member file, the entire file [MUST]{class="must-chip"} be signed first, and only then [MAY]{class="may-chip"}
 segments be signed, and all segments [MUST]{class=must-chip} have a larger index than the whole file they come from. A signature on the entire file
 determines it is valid. Signing the segments is only performed if the writer wants to be able to explain which part of the file was
 invalidated.
 
-When signing or digesting a Parquet column chunk, consult the Parquet column chunk metadata. This is read from the file footer
+When signing a Parquet column chunk, or checking a row's `offset` and `length`, consult the Parquet column chunk metadata. This is read from the file footer
 and the ER diagram showing where these are found is available at <https://parquet.apache.org/docs/file-format/metadata/>.
 
 - `offset` is `dictionary_page_offset` if present, `data_page_offset` otherwise.
@@ -98,25 +98,57 @@ changed.
 
 ### Digest Process
 
-When digesting a file or file segment for signing *or* verification, the following steps [MUST]{class="must-chip"} be followed to produce a valid digest
+When digesting a file, a file segment, or a glob node for signing *or* verification, the following steps [MUST]{class="must-chip"} be followed to produce a valid digest
 that is more difficult for an attacker to defeat. When operating on uncompressed ZIP archives, as always, file
-offsets are relative to the ZIP member. When handling glob nodes, instead follow the instructions [listed below](#glob-nodes).
+offsets are relative to the ZIP member. The steps use the row's own `index`, `filename`, `offset`, and `length` values, except that step 2
+hashes a fixed value in place of a glob node's `index`. An `offset` or `length` that is `null` stays `null`, whatever default the
+[Signature Table Schema](#signature-table-schema) gives for it, and no value is taken from a Parquet footer instead.
 
-1. Initialize SHA-512 digest hash. All hashing operations are with respect to this hash.
-2. Hash the `index` as a little endian (LE) uint64.
-3. Open the byte stream for `filename` in the archive.
-4. Hash `filename` as a UTF-8 encoded string.
-5. If `offset` is not `null`, seek the byte stream to `offset` and hash `offset` as a LE uint64.
-6. If `length` is not `null`, hash it as a LE uint64. Read the byte stream in batches, hashing each batch until
+1. Initialize SHA-512 digest hash. All hashing operations are with respect to this hash. Hash the 27 ASCII bytes of
+   `mzPeak provenance digest v1`, then the byte 0x00.
+2. Hash the `index` as a little endian (LE) uint64. For a glob node, hash the value 0xFFFFFFFFFFFFFFFF as a LE uint64 in place
+   of the `index`.
+3. Open the byte stream for `filename` in the archive or, for a glob node, the byte stream defined under [Glob Nodes](#glob-nodes).
+4. Take the UTF-8 bytes of the row's `filename` value exactly, without Unicode normalization or re-encoding. Hash the number of
+   bytes as a LE uint64, then the bytes. A `filename` that is not valid UTF-8 is a failure.
+5. If `offset` is `null`, hash the byte 0x00. Otherwise hash the byte 0x01 and `offset` as a LE uint64, and seek the byte stream to `offset`.
+6. If `length` is `null`, hash the byte 0x00. Otherwise hash the byte 0x01 and `length` as a LE uint64. Read the byte stream in batches, hashing each batch until
    `length` bytes have been read *or* until EOF if `length` is `null`. Failure to read the `length` bytes when specified is a failure.
    Any error during reading is also a failure and [SHOULD]{class="should-chip"} be reported.
 7. Finalize the hash to produce the digest.
 
+??? example "Digest test vectors"
+    The vectors fix the bytes hashed and nothing else. Hex bytes are shown with spaces added for readability. A member
+    `café.bin`, which is not a Parquet file, holds the ten bytes 0x00 to 0x09. Its name is 8 characters but 9 bytes in UTF-8.
+    In every row below, `row_group`, `column`, and `path` are `null`. A whole-file row for it with `index` 0 hashes
+    `6d7a5065616b2070726f76656e616e636520646967657374207631 00 0000000000000000 0900000000000000 636166c3a92e62696e 00 00 00010203040506070809`
+    and has the digest
+    `fcd1872be097664b03812c1ef11eb2c97ec1f9f7a50eb08c76fc5e7402321a145fd88041acd817ad6d019285e0169fab814c140f3ae87263682452db6310e86c`.
+    A segment row for it with `index` 1, `offset` 0, and `length` 4 hashes the `offset` because it is not `null`, although it is 0:
+    `6d7a5065616b2070726f76656e616e636520646967657374207631 00 0100000000000000 0900000000000000 636166c3a92e62696e 01 0000000000000000 01 0400000000000000 00010203`
+    and has the digest
+    `e4b6eea64a41e7fbdbd018398a4671b390d2f146279c2f1cd010aaf06fee0ae713dd18261e5041057e65cc58a0b99fc3eaeea632bfd8dd14473ec99a699594d7`.
+    A glob node with `index` 2 after two rows whose `signature` values are the stand-ins 0xAA 0xBB and
+    0xCC 0xDD 0xEE hashes, with 0xFFFFFFFFFFFFFFFF in place of its `index`,
+    `6d7a5065616b2070726f76656e616e636520646967657374207631 00 ffffffffffffffff 0100000000000000 2a 00 00 0200000000000000 aabb 0300000000000000 ccddee`
+    and has the digest
+    `ed6991c9c64fa67baaf870738a4a59eb391edfc33ff5c9dfac85ea8e7c9f327549cf1136de5cfdf4953f12c095320d0f51bb3d5e9fe762c134cb74ac1a2d0ddc`.
+
 ### Glob Nodes
 
-When `filename` is `"*"`, digestion does not hash a specific file, but the `signature` of all rows of the `provenance` table of
-all preceding rows whose `index` is less than the index of this row in ascending order of `index`. It [MUST]{class="must-chip"} have an `offset`
-and `length` of `null`.
+When `filename` is `"*"`, the byte stream of step 3 of the [Digest Process](#digest-process) is the concatenation, in ascending order of
+`index`, of the `signature` values of all rows of the `provenance` table whose `index` is less than the index of this row, earlier glob
+nodes included. Each value is preceded by its length in bytes as a LE uint64 and is used as stored, not re-encoded. A `signature`
+value among them that is `null` is a failure. The stream holds nothing else. The resulting digest is the glob digest of the
+[Signing Process](#signing-process).
+
+A glob node [MUST]{class="must-chip"} have `row_group`, `column`, `path`, `offset`, and `length` all `null`.
+
+Because a glob node has `offset` and `length` `null`, every glob node hashes the same bytes before its stream, and the stream of a
+glob node extends the stream of every earlier glob node. The digests of all glob nodes of a table can therefore be computed in one
+pass with one running hash: hash those leading bytes once, add each row's length-prefixed `signature` value in ascending order of
+`index`, and finalize a copy of the hash at each glob node before adding that node's own value. Such a forward pass can run before
+the walk of the [Verification Process](#verification-process) and does not change the order in which rows are verified.
 
 ## Signing Process
 

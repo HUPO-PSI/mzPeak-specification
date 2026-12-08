@@ -160,7 +160,7 @@
                 <mxCell id="r4-e2" edge="1" parent="1" source="r4-join" style="endArrow=block;endFill=1;html=1;strokeColor=#1e1e1e;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r4-abs" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="r4-op1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontFamily=Arial;fontColor=#333333;" value="g(v) = (v·s−a)/b" vertex="1">
+                <mxCell id="r4-op1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontFamily=Arial;fontColor=#333333;" value="g(v) = (v·c−b)/a" vertex="1">
                     <mxGeometry height="20" width="100" x="527" y="556" as="geometry"/>
                 </mxCell>
                 <mxCell id="r4-out" parent="1" style="rounded=1;arcSize=13;whiteSpace=wrap;html=1;fillColor=#80e5ff;strokeColor=#1e1e1e;strokeWidth=1.5;fontStyle=1;fontSize=12;fontFamily=Arial;fontColor=#1e1e1e;" value="mz_grid.indices&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;(Δ-encoded u32)&lt;/font&gt;" vertex="1">

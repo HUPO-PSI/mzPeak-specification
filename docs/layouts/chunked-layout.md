@@ -347,11 +347,11 @@ prediction` while still being smaller.
 ??? example "A worked example"
 
     The equations for [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824) are given
-    with coefficients intercept $a$, slope $b$ and scale $c$ stored as `[b, a, c]` as in the definition MS:1003824:
+    with coefficients intercept $b$, slope $a$ and scale $c$, stored as `[b, a, c]`, that is `[intercept, slope, scale]`, as in the definition of MS:1003824:
 
-    *from index*: $f(i) = (a + b × i)×(1/c)$
+    *from index*: $f(i) = (b + a × i)×(1/c)$
 
-    *to index*: $g(v) = (v × c - a)×(1/b)$
+    *to index*: $g(v) = (v × c - b)×(1/a)$
 
     or in Python
 
@@ -379,7 +379,7 @@ prediction` while still being smaller.
     ```
 
 
-    Given $a=95.0$, $b=3.75e-7$ and $c=1.0$ the index `2190583200` maps to the coordinate `916.4687` using
+    Given $b=95.0$, $a=3.75e-7$ and $c=1.0$ (stored in `parameters` as `[95.0, 3.75e-7, 1.0]`), the index `2190583200` maps to the coordinate `916.4687` using
     the *from index* equation, $(95.0 + 2190583200×3.75e-7)×(1/1)$. Conversely, the *to index* equation, $(916.4687×1 - 95.0)/3.75e-7$
     translates to the floating point number `2190583200.0` and truncates to the integer `2190583200`, reversing the transformation.
 

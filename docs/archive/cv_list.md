@@ -1,14 +1,18 @@
+<section class="json-schema-section" markdown>
 # mzPeak controlled vocabulary list
 
 The JSON format of the controlled vocabulary list, analogous to [https://peptideatlas.org/tmp/mzML1.1.0.html#cvList](https://peptideatlas.org/tmp/mzML1.1.0.html#cvList)
 
+<section class="json-type-section" markdown>
 **Type:** `array`
 **Items:** [`cv`](#cv)
 
+</section>
 ---
 
 ## Definitions
 
+<section class="json-def-section" markdown>
 ### cv
 <a name="cv"></a>
 
@@ -31,15 +35,9 @@ The JSON format of a controlled vocabulary, analogous to [https://peptideatlas.o
 
 The short identifier used for this controlled vocabulary. This [SHOULD]{class=should-chip} be the primary namespace identifier from CURIEs defined in these controlled vocabularies, though there may be others.
 
+*Key Space*: <span id="key-space-cv">cv</span>
+
 *Examples:* `"MS"`, `"UO"`, `"NCIT"`, `"EFO"`, `"IMS"`, `"PATO"`
-
-**`version`** - `string` *(required)*
-
-The version for this controlled vocabulary, like a release number, date, or similar. The format of the version is controlled by the controlled vocabulary.
-
-**`full_name`** - `string` *(optional)*
-
-The declared name for the resource (e.g. The PSI-MS Controlled Vocabulary).
 
 **`uri`** - `string` *(required)*
 
@@ -47,4 +45,7 @@ The URI for the controlled vocabulary. The URI [SHOULD]{class=should-chip} refer
 
 *Examples:* `"http://purl.obolibrary.org/obo/ms/4.2.12/psi-ms.obo"`, `"http://purl.obolibrary.org/obo/ms/4.1.186/psi-ms.obo"`, `"http://purl.obolibrary.org/obo/uo/releases/2026-01-16/uo.obo"`
 
+</section>
 ---
+
+</section>

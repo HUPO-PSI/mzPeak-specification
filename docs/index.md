@@ -136,4 +136,4 @@ file format. Distribution is unlimited. It will be ratified via the HUPO
 Proteomics Standards Initiative (PSI) Document Process, and any alterations
 must also follow the HUPO-PSI Document Process.
 
-> **Version:** Draft 6 of version 0.9
+> **Version:** Draft 8 of version 0.9

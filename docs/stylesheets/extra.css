@@ -348,4 +348,16 @@ code {
     margin: 0 !important;
     padding: 0 !important;
   }
+
+  .wide-table th {
+    word-break: keep-all;
+  }
+
+  .json-schema-section table td {
+    font-size: 0.8em !important;
+  }
+
+  .json-schema-section table td code {
+    word-break: keep-all;
+  }
 }

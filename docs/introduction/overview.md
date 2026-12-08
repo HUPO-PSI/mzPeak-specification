@@ -4,7 +4,7 @@ mzPeak is an open, next-generation file format for mass spectrometry data.
 Advances in MS instrumentation including higher resolution, faster scan rates,
 greater sensitivity, and the growing use of ion mobility and imaging, have sharply
 increased the volume and dimensionality of the data produced in proteomics,
-metabolomics, and lipidomics. Established open formats such as mzML and imzML
+metabolomics, glycomics, and lipidomics. Established open formats such as mzML and imzML
 increasingly struggle with the resulting file sizes, data-access patterns, and
 metadata demands, while vendor-specific formats offer faster access at the cost
 of interoperability and long-term archival stability. mzPeak is designed to

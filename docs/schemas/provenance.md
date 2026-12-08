@@ -17,10 +17,10 @@ signed in order for the complete mzPeak archive to be verified.
 
 ## Accepted Signatures
 
-- Ed25519 (signature OID `1.3.101.112`) of the SHA-512 digest (digest OID `2.16.840.1.101.3.4.2.3`) of the data.
+- Ed448 (signature OID `1.3.101.113`) of the SHA-512 digest (digest OID `2.16.840.1.101.3.4.2.3`) of the data.
 - ECDSA of the SHA-512 digest of the data (signature OID `1.2.840.10045.4.3.4`). A verifier [SHOULD]{class="should-chip"}
   support the following curves:
-    - P-256
+    - P-384
     - P-521
   with additional curves disallowed.
 - ML-DSA of the SHA-512 digest of the data. A verifier [SHOULD]{class="should-chip"} support the following variants:
@@ -183,22 +183,22 @@ not mentioned further down the table, thus encountered earlier in the iteration 
 3. Extract `signerInformation` from the CMS message and locate the issuing signer. The signer's `digestAlgorithm`
    [MUST]{class="must-chip"} be SHA-512 and the `signatureAlgorithm` [MUST]{class="must-chip"}
    be one of the supported signature algorithms listed [above](#accepted-signatures) and the signature algorithm parameters
-   [MUST]{class="must-chip"} be absent or empty. For the SHA-512 digest identifier, algorithm parameters [MUST]{class="must-chip"} be
-   absent or `NULL` per [RFC 5754 section 2](https://www.rfc-editor.org/rfc/rfc5754.html#section-2).
-4. Find the `SignedData` certificate whose `sid` matches the issuer and serial number or subject key identifier of the issuing signer and
+   [MUST]{class="must-chip"} be absent or an empty DER SEQUENCE. For the SHA-512 digest identifier,
+   algorithm parameters [MUST]{class="must-chip"} be absent or `NULL` per [RFC 5754 section 2](https://www.rfc-editor.org/rfc/rfc5754.html#section-2).
+1. Find the `SignedData` certificate whose `sid` matches the issuer and serial number or subject key identifier of the issuing signer and
    extract the public key for that certificate. All other certificates in `SignedData` are treated as intermediate
    certificates needed to tie the issuing certificate to a root of trust, or are the issuing certificate for an additional signer.
-5. Extract the bytes of the DER `signedAttributes` from issuing signer. Replace the leading `IMPLICIT` tag
+2. Extract the bytes of the DER `signedAttributes` from issuing signer. Replace the leading `IMPLICIT` tag
    byte (0xA0) with the `SET` tag byte (0x31) per [RFC 5652 section 5.4](https://www.rfc-editor.org/info/rfc5652/#section-5.4).
    This will be used to verify that the signature hasn't been tampered with and was signed by the private key via
    the public key. If the signed attributes include a "content-identifier" (`1.2.840.113549.1.9.16.2.7`) attribute, check that
    it has been superseded by a row with a greater `index`, as described under [Derived Data](#derivative-data). Always check the
    original rwo's signature and signer authority.
-6. Extract `signature` from issuing signer. Using the public key from the certificate to verify that the
+3. Extract `signature` from issuing signer. Using the public key from the certificate to verify that the
    `signature` value matches the `signedAttributes` DER encoded bytes. As noted previously, ECDSA keys
    require that the `signedAttributes` DER be hashed with SHA-512, while the other keys work on the DER bytes
    directly.
-7. From the `signedAttributes` structure just verified, extract the attribute with a `type` of "message-digest" (`1.2.840.113549.1.9.4`)
+4. From the `signedAttributes` structure just verified, extract the attribute with a `type` of "message-digest" (`1.2.840.113549.1.9.4`)
    and confirm it matches the recomputed SHA-512 digest bytes (not text) for this row. For an authenticated replacement whose original
    bytes are unavailable, report that digest comparison as unavailable.
 8. Verify that the certificate which provided the signing public key and associated intermediate

@@ -1,10 +1,11 @@
+<section class="json-schema-section" markdown>
 # mzPeak metadata instrument configurations
 
 The JSON format of instrument configurations used to acquire a mass spectrometry experiment
 
 ## Use cases
 
-This describes which components are engaged for a particular scan configuration. This includes the inlet and ion source which may be configured independently of the mass analyzer. This is also the place to note the [MS:1000031|instrument model](http://purl.obolibrary.org/obo/MS_1000031), [MS:1000529|serial number](http://purl.obolibrary.org/obo/MS_1000529) and any [MS:1000032|customization](http://purl.obolibrary.org/obo/MS_1000032) done to the hardware.
+This describes which components are engaged for a particular scan configuration. This includes the inlet and ion source which may be configured independently of the mass analyzer. This is also the place to note the [MS:1000031|instrument model](http://purl.obolibrary.org/obo/MS_1000031), [MS:1000529|instrument serial number](http://purl.obolibrary.org/obo/MS_1000529) and any [MS:1000032|customization](http://purl.obolibrary.org/obo/MS_1000032) done to the hardware.
 
 ### Multiple configurations
 
@@ -150,13 +151,16 @@ with the same `component_type` property value (`analyzer`). The `order` property
 reflect the order in which ions are introduced to the component.
 
 
+<section class="json-type-section" markdown>
 **Type:** `array`
 **Items:** [`instrument_configuration`](#instrument_configuration)
 
+</section>
 ---
 
 ## Definitions
 
+<section class="json-def-section" markdown>
 ### instrument_configuration
 <a name="instrument_configuration"></a>
 
@@ -176,26 +180,28 @@ Describes a single instrument configuration that was used. Analogous to [https:/
 
 #### Property Details
 
-**`components`** - `array` of [`component`](#component) *(required)*
-
 **`software_id`** - `string` *(required)*
 
 The identifier for a software that was associated with the data acquisition process. This [MUST]{class=must-chip} be a software_list[].id in the software list of the mzPeak archive.
+
+*References Key*: software
 
 **`id`** - `integer` *(required)*
 
 A unique identifier for this instrument configuration amongst all instrument configurations in this file. This value is an integer for compact storage of references throughout the rest of the archive.
 
-**`parameters`** - `array` of [`param`](param.md) *(required)*
-
-Additional parameters describing this configuration, like the instrument model and serial number
+*Key Space*: <span id="key-space-instrument-configuration">instrument_configuration</span>
 
 **`scan_settings_id`** - `string` or `null` *(optional)*
 
 The identifier for a scan settings that was associated with this instrument configuration. If present, this [MUST]{class=must-chip} be a scan_settings_list[].id in the scan settings list of the mzPeak archive.
 
+*References Key*: scan_settings
+
+</section>
 ---
 
+<section class="json-def-section" markdown>
 ### component
 <a name="component"></a>
 
@@ -219,12 +225,7 @@ The kind of component this is
 
 *Allowed values:* `"ionsource"`, `"analyzer"`, `"detector"`
 
-**`order`** - `integer` *(required)*
-
-The order in which the analytes travel through the components. Values [MUST]{class=must-chip} be unique, ascending integers starting at 1.
-
-**`parameters`** - `array` of [`param`](param.md) *(required)*
-
-Additional parameters describing this component, like the particular hardware type or components.
-
+</section>
 ---
+
+</section>

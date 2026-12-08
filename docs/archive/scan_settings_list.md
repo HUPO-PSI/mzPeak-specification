@@ -1,3 +1,4 @@
+<section class="json-schema-section" markdown>
 # mzPeak metadata scan settings list
 
 The list of scan settings pre-configuring acquisition settings. Analogous to [https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettingsList](https://peptideatlas.org/tmp/mzML1.1.0.html#scanSettingsList)
@@ -153,13 +154,16 @@ An imaging archive describes its pixel grid in the `parameters` list of one [`sc
 ```
 
 
+<section class="json-type-section" markdown>
 **Type:** `array`
 **Items:** [`scan_settings`](#scan_settings)
 
+</section>
 ---
 
 ## Definitions
 
+<section class="json-def-section" markdown>
 ### scan_settings
 <a name="scan_settings"></a>
 
@@ -182,20 +186,18 @@ Description of the acquisition settings of the instrument prior to the start of 
 
 The unique identifier for this scan settings configuration amongst all scan settings in this file.
 
+*Key Space*: <span id="key-space-scan-settings">scan_settings</span>
+
 **`source_file_ids`** - `array` of `string` *(optional)*
 
 A reference to a source file id defined in the archive's file description that include the acquisition settings such as an instrument method file or target list.
 
-**`targets`** - `array` of [`target`](#target) *(optional)*
+*References Key*: source_file
 
-A list of targeted ions or intervals on an inclusion list.
-
-**`parameters`** - `array` of [`param`](param.md) *(required)*
-
-Additional parameters describing the scan settings.
-
+</section>
 ---
 
+<section class="json-def-section" markdown>
 ### target
 <a name="target"></a>
 
@@ -214,8 +216,9 @@ Additional parameters describing the scan settings.
 
 A unique identifier for this target, amongst all other targets in this file.
 
-**`parameters`** - `array` of [`param`](param.md) *(required)*
+*Key Space*: <span id="key-space-target">target</span>
 
-Additional parameters describing this target.
-
+</section>
 ---
+
+</section>

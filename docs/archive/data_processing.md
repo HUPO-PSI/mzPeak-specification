@@ -1,10 +1,11 @@
+<section class="json-schema-section" markdown>
 # mzPeak metadata data processing method list
 
 The JSON format of data processing method list
 
 ## Use cases
 
-The data processing section is meant to describe a data processing pipeline, assigning one or more [MS:1000452|data transformations](http://purl.obolibrary.org/obo/MS_1000452) actions to each step associated with a particular piece of software, with additional user-defined parameters if necessary. Data processing pipelines may combine steps that do different things, which are only important in certain contexts.
+The data processing section is meant to describe a data processing pipeline, assigning one or more [MS:1000452|data transformation](http://purl.obolibrary.org/obo/MS_1000452) actions to each step associated with a particular piece of software, with additional user-defined parameters if necessary. Data processing pipelines may combine steps that do different things, which are only important in certain contexts.
 
 ??? example "An example pipeline with two stages"
     ```json
@@ -86,16 +87,19 @@ The resolved data processing method does not combine with the default data proce
 
 This means that it is *possible* for an array index entry to override the metadata table, but not the other way around. The only way to allow for
 heterogeneity in the resolved data processing method within the same array index entry's column is if it is allowed to vary with the entity's metadata.
-All values within an data array should be manipulated in a similar enough fashion to be in comparable units and scale.
+Care [SHOULD]{class="should-chip"} be taken to keep these values compare-able.
 
 
+<section class="json-type-section" markdown>
 **Type:** `array`
 **Items:** [`data_processing_method`](#data_processing_method)
 
+</section>
 ---
 
 ## Definitions
 
+<section class="json-def-section" markdown>
 ### data_processing_method
 <a name="data_processing_method"></a>
 
@@ -116,10 +120,12 @@ Describes a single data processing pipeline that was used on an entity or data a
 
 A unique identifier for the data processing method amongst all data processing methods in this file.
 
-**`methods`** - `array` of [`processing_method_step`](#processing_method_step) *(required)*
+*Key Space*: <span id="key-space-data-processing-method">data_processing_method</span>
 
+</section>
 ---
 
+<section class="json-def-section" markdown>
 ### processing_method_step
 <a name="processing_method_step"></a>
 
@@ -137,16 +143,13 @@ Describes a single step of data processing tied to a particular piece of softwar
 
 #### Property Details
 
-**`order`** - `integer` *(required)*
-
-The order in which the step is applied in the data processing pipeline. Values [MUST]{class=must-chip} be unique, ascending integers starting at 1.
-
 **`software_id`** - `string` *(required)*
 
 The identifier for a software entry that performed this operation. This [MUST]{class=must-chip} be a software_list[].id in the software list of the mzPeak archive.
 
-**`parameters`** - `array` of [`param`](param.md) *(required)*
+*References Key*: software
 
-Additional parameters describing this data processing step denoting actions, parameters, and other descriptors.
-
+</section>
 ---
+
+</section>

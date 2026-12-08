@@ -83,19 +83,40 @@ def render_properties(schema: dict, root: dict, level: int) -> list[str]:
         lines.append(f"| `{name}` | {type_str(prop, root)} | {req} | {desc} |")
     lines.append("")
 
-    lines += [f"{h} Property Details", ""]
+    outer_buffer = []
+    outer_buffer += [f"{h} Property Details", ""]
     for name, prop in properties.items():
         resolved = resolve_ref(prop["$ref"], root) if "$ref" in prop else prop
         req_label = "*(required)*" if name in required else "*(optional)*"
-        lines.append(f"**`{name}`** - {type_str(prop, root)} {req_label}")
-        lines.append("")
+        buffer = []
+        buffer.append(f"**`{name}`** - {type_str(prop, root)} {req_label}")
+        buffer.append("")
+        detail_score = 0
         if desc := resolved.get("description", ""):
-            lines += [detect_link(desc), ""]
+            buffer += [detect_link(desc), ""]
+            detail_score += 1
+        if desc := prop.get("x-key-space"):
+            buffer += [
+                f"*Key Space*: <span id=\"key-space-{desc.replace('_', '-')}\">{desc}</span>", ""
+            ]
+            detail_score += 2
+        if desc := prop.get("x-references"):
+            buffer += [
+                f'*References Key*: {desc}',
+                "",
+            ]
+            detail_score += 2
         if examples := resolved.get("examples", []):
-            lines += [f"*Examples:* {fmt_examples(examples)}", ""]
+            buffer += [f"*Examples:* {fmt_examples(examples)}", ""]
+            detail_score += 2
         if enum := resolved.get("enum", []):
             vals = ", ".join(f"`{json.dumps(v)}`" for v in enum)
-            lines += [f"*Allowed values:* {vals}", ""]
+            buffer += [f"*Allowed values:* {vals}", ""]
+            detail_score += 2
+        if detail_score > 1:
+            outer_buffer.extend(buffer)
+    if len(outer_buffer) > 2:
+        lines.extend(outer_buffer)
     return lines
 
 
@@ -137,15 +158,20 @@ def render_node(schema: dict, root: dict, level: int) -> list[str]:
 def render_definitions(defs: dict, root: dict) -> list[str]:
     lines = ["---", "", "## Definitions", ""]
     for name, schema in defs.items():
+        lines.append("""<section class="json-def-section" markdown>""")
         lines += [f"### {name}", f'<a name="{name.lower()}"></a>', ""]
         lines.extend(render_node(schema, root, level=3))
+        lines.append("</section>")
         lines += ["---", ""]
     return lines
 
 
 def schema_to_markdown(schema: dict) -> str:
     root = schema
-    lines = [f"# {schema.get('title', 'JSON Schema')}", ""]
+
+    lines = [
+        """<section class="json-schema-section" markdown>""",
+        f"# {schema.get('title', 'JSON Schema')}", ""]
 
     if desc := schema.get("description"):
         lines += [detect_link(desc), ""]
@@ -155,6 +181,7 @@ def schema_to_markdown(schema: dict) -> str:
             lines += [detect_link(urlopen(summary_uri).read().replace(b"\r", b"").decode('utf8')), ""]
 
     t = schema.get("type")
+    lines.append("""<section class="json-type-section" markdown>""")
     if t == "array" and "items" in schema:
         items = schema["items"]
         if "$ref" in items:
@@ -170,11 +197,12 @@ def schema_to_markdown(schema: dict) -> str:
         lines += [f"**Type:** `{t}`", ""]
 
     lines.extend(render_properties(schema, root, level=2))
+    lines.append("</section>")
 
     defs = schema.get("definitions") or schema.get("$defs")
     if defs:
         lines.extend(render_definitions(defs, root))
-
+    lines.append("</section>")
     return "\n".join(lines)
 
 
@@ -196,9 +224,15 @@ def main():
     if args.output:
         if Path(args.output).exists():
             out_stat = Path(args.output).stat()
-            schema_stat = Path(args.schema[0]).stat()
-            if schema_stat.st_mtime <= out_stat.st_mtime and not args.force:
-                print(f"Schema last modified at time {schema_stat.st_mtime}, rendered at time {out_stat.st_mtime}, skipping")
+            schema = Path(args.schema[0])
+            schema_mtime = schema.stat().st_mtime
+            schema = json.loads(args.schema[0].read_text(encoding="utf-8"))
+            if summary := schema.get('$meta', {}).get('summary'):
+                schema_mtime = max(Path(summary.split(":", 1)[1]).stat().st_mtime, schema_mtime)
+            if schema_mtime <= out_stat.st_mtime and not args.force:
+                print(
+                    f"Schema last modified at time {schema_mtime}, rendered at time {out_stat.st_mtime}, skipping"
+                )
                 return 0
         outfh: FileIO = args.output.open("wt")
     for schema_path in args.schema:

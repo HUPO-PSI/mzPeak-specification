@@ -1,3 +1,4 @@
+<section class="json-schema-section" markdown>
 # mzPeak metadata software list
 
 The JSON format of software list
@@ -12,13 +13,16 @@ exactly once. Software not included in the controlled vocabulary [SHOULD]{class=
 with the custom software's name as the value.
 
 
+<section class="json-type-section" markdown>
 **Type:** `array`
 **Items:** [`software`](#software)
 
+</section>
 ---
 
 ## Definitions
 
+<section class="json-def-section" markdown>
 ### software
 <a name="software"></a>
 
@@ -40,12 +44,9 @@ A piece of software. Analogous to [https://peptideatlas.org/tmp/mzML1.1.0.html#s
 
 A unique identifier for this software amongst all software in this file, even amongst different versions of the same software.
 
-**`version`** - `string` *(required)*
+*Key Space*: <span id="key-space-software">software</span>
 
-The version of the software.
-
-**`parameters`** - `array` of [`param`](param.md) *(required)*
-
-Additional parameters describing this software, such as its controlled vocabulary identifier, or the term MS:1000799 for custom unreleased software to denote its name.
-
+</section>
 ---
+
+</section>

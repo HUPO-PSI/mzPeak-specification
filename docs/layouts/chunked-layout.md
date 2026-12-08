@@ -381,7 +381,7 @@ prediction` while still being smaller.
 
     Given $b=95.0$, $a=3.75e-7$ and $c=1.0$ (stored in `parameters` as `[95.0, 3.75e-7, 1.0]`), the index `2190583200` maps to the coordinate `916.4687` using
     the *from index* equation, $(95.0 + 2190583200×3.75e-7)×(1/1)$. Conversely, the *to index* equation, $(916.4687×1 - 95.0)/3.75e-7$
-    translates to the floating point number `2190583200.0` and truncates to the integer `2190583200`, reversing the transformation.
+    translates to the floating point number `2190583200.0` and rounds to the integer `2190583200`, reversing the transformation.
 
     The model [`MS:1003824|linear grid interpolation parameters`](http://purl.obolibrary.org/obo/MS_1003824) can be learned from the raw
     data directly using simple linear regression:

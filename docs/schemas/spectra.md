@@ -264,7 +264,7 @@ see below.
      identifier with the `id` of a source file in `file_description.source_files`.
 - **`isolation_window`** (group) - the isolation/selection window.
     - **`parameters`** (list) - controlled or uncontrolled parameters; see [the parameters list](../layouts/metadata-tables.md#the-parameters-list).
-    - [MUST]{class="must-chip"} supply children of [`MS:1000792`](http://purl.obolibrary.org/obo/MS_1000792) (isolation-window
+    - If present, [MUST]{class="must-chip"} supply children of [`MS:1000792`](http://purl.obolibrary.org/obo/MS_1000792) (isolation-window
       attribute) one or more times; promote to columns when available - e.g. isolation-window target m/z, lower offset, upper offset.
       If isolation window is absent or undefined, leave all columns `null`.
         - [`isolation_window_target` (MS:1000827)](http://purl.obolibrary.org/obo/MS_1000827)

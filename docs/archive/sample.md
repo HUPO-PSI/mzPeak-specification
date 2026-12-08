@@ -1,3 +1,4 @@
+<section class="json-schema-section" markdown>
 # mzPeak metadata sample list
 
 The JSON format of the sample list. Multiple samples can be present in a single run in scenarios like multiplexing or pooling.
@@ -44,13 +45,16 @@ When an `sdrf` member is present, each `sample.name` [SHOULD]{class=should-chip}
 When feasible, it should also be possible to extract sample characteristics and factor values from the SDRF to populate the `sample.parameters`.
 
 
+<section class="json-type-section" markdown>
 **Type:** `array`
 **Items:** [`sample`](#sample)
 
+</section>
 ---
 
 ## Definitions
 
+<section class="json-def-section" markdown>
 ### sample
 <a name="sample"></a>
 
@@ -72,12 +76,9 @@ A description (one) of the samples used to generate this dataset. Analogous to [
 
 A unique identifier for this sample amongst all samples in the file.
 
-**`name`** - `string` *(optional)*
+*Key Space*: <span id="key-space-sample">sample</span>
 
-A human-readable name for this sample that might be easier to recognize.
-
-**`parameters`** - `array` of [`param`](param.md) *(required)*
-
-Additional parameters describing this sample.
-
+</section>
 ---
+
+</section>

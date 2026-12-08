@@ -1,3 +1,4 @@
+<section class="json-schema-section" markdown>
 # mzPeak metadata JSON parameter
 
 The JSON format of controlled vocabulary or user-defined parameters.
@@ -28,6 +29,7 @@ Numerical values in JSON may be integral or floating point according to their co
 When ambiguity exists between the two, assume a value floating point number.
 
 
+<section class="json-type-section" markdown>
 **Type:** `object`
 
 ## Properties
@@ -53,10 +55,5 @@ The compact CURIE for the controlled vocabulary term, if it exists, null otherwi
 
 *Examples:* `"MS:1000580"`, `"MS:1000768"`
 
-**`value`** - `number` or `integer` or `string` or `boolean` or `null` or `array` *(optional)*
-
-The value for this parameter, if any. This [MAY]{class=may-chip} be omitted if null
-
-**`unit`** - `string` or `null` *(optional)*
-
-The compact CURIE for the unit describing the measurement for this parameter
+</section>
+</section>

@@ -16,7 +16,7 @@ which provides a better description of the high-level fields and roles, but does
 
 | Property | Type | Required | Description |
 |----------|------|:--------:|-------------|
-| `name` | [`param`](../archive/param.md) | Yes | External reference: `<https://raw.githubusercontent.com/HUPO-PSI/mzPeak-specification/refs/heads/main/schema/param.json`> |
+| `name` | [`param`](../archive/param.md) | Yes |  |
 | `data` | `array` of `integer` | Yes | The encoded bytes of this array. They may be compressed or not according to `compression`. The binary data type is defined by `data_type`, is stored in little endian order. No base64 encoding is used. |
 | `items` | `integer` | Yes | The number of items of the native data type in the data array. The expectation is that the data array's length divided by the size of the data type in bytes equals this number. |
 | `data_type` | `string` | Yes | The binary data type stored in this array's bytes, e.g. integer, float, ASCII string, encoded as a CURIE. Must be a child of MS:1000518. |
@@ -26,18 +26,6 @@ which provides a better description of the high-level fields and roles, but does
 | `data_processing_id` | `string` | No | The identifier for the data processing pipeline that created this array. |
 
 ### Property Details
-
-**`name`** - [`param`](../archive/param.md) *(required)*
-
-External reference: `<https://raw.githubusercontent.com/HUPO-PSI/mzPeak-specification/refs/heads/main/schema/param.json`>
-
-**`data`** - `array` of `integer` *(required)*
-
-The encoded bytes of this array. They may be compressed or not according to `compression`. The binary data type is defined by `data_type`, is stored in little endian order. No base64 encoding is used.
-
-**`items`** - `integer` *(required)*
-
-The number of items of the native data type in the data array. The expectation is that the data array's length divided by the size of the data type in bytes equals this number.
 
 **`data_type`** - `string` *(required)*
 
@@ -56,14 +44,6 @@ The compression method applied to this array's bytes, encoded as a CURIE. Must b
 The unit of the measurements in this array, encoded as a CURIE. Must be a child of UO:0000000.
 
 *Examples:* `"MS:1000040"`, `"MS:1000131"`, `"UO:0000012"`, `"UO:0000031"`
-
-**`parameters`** - `array` of [`param`](../archive/param.md) *(optional)*
-
-Additional parameters describing this data array
-
-**`data_processing_id`** - `string` *(optional)*
-
-The identifier for the data processing pipeline that created this array.
 
 ## Parquet Schema
 

@@ -62,7 +62,8 @@ Mathias Wilhelm
 : <mathias.wilhelm@tum.de>
 
 julian.uszkoreit@rub.de
-: <julian.uszkoreit@rub.de> -->
+: <julian.uszkoreit@rub.de>
+-->
 
 
 !!! note "Contributor list in progress"

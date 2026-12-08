@@ -321,6 +321,9 @@ code {
 }
 
 
+#title-page > section {
+  margin-bottom: 1em;
+}
 
 @media print {
   @page wide-table {

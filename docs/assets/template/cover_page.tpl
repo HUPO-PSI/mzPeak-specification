@@ -1,11 +1,4 @@
-<header>
-    <div style="display: flex">
-        <div style="flex: 3; font-weight: 900;">
-            mzPeak, a next-generation mass spectrometry data storage format
-        </div>
-    </div>
-</header>
-
+<div id="title-page">
 <section id="cover-author-block" style="text-align: right">
     <b>Authors</b>
     <div>
@@ -22,7 +15,7 @@
     </div>
 </section>
 
-<section id="cover-title-block">
+<section id="cover-title-block" style="text-align: left;">
     <div>
     PSI Recommendation
     </div>
@@ -69,3 +62,4 @@ of interoperability and long-term archival stability. mzPeak proposes to address
 these issues using modern, stable technologies and a shared metadata model. Example
 files are available at <a href="https://mzpeak.org">mzpeak.org</a>.
 </section>
+</div>

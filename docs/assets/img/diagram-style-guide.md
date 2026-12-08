@@ -51,7 +51,7 @@ All boxes: `rx="8"`, `stroke="#1e1e1e"`, `stroke-width="1.5"`.
   - `.box-sub` — 10px, centered, a parenthetical detail line inside a box
     (e.g. `(Δ-encoded u32)`).
   - `.op-label` — 11.5px, centered, `#333333`, the verb on an arrow
-    (e.g. `cumsum`, `g(v) = (v·s−a)/b`).
+    (e.g. `cumsum`, `g(v) = (v·c−b)/a`).
   - `.out-label` / `.legend-text` — 11.5px / 12.5px as needed.
 
 ## Arrows

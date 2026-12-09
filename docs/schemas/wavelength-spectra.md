@@ -41,8 +41,7 @@ carefully for profile data.
 }
 ```
 
-This table uses the [metadata table](../layouts/metadata-tables.md) layout. It mirrors the [spectrum metadata](spectra.md#spectrum-metadata-spectra_metadataparquet), using a subset of the columns shown here.
-schema.
+This table uses the [metadata table](../layouts/metadata-tables.md) layout. It mirrors the [spectrum metadata](spectra.md#spectrum-metadata-spectra_metadataparquet) schema, using a subset of the columns shown here.
 
 - **`index`** (uint64) - ascending 0-based index, incrementing by 1 per entry,
   [SHOULD]{class="should-chip"} be time-sorted. Primary key.
@@ -83,6 +82,14 @@ schema.
 This table uses the [metadata table](../layouts/metadata-tables.md) layout.
 
 A scan or acquisition from the original raw file used to create a spectrum.
+
+Unless this specification states otherwise, the column definitions of the
+[spectrum scan metadata](spectra.md#spectrum-scan-metadata-spectra_metadata_scansparquet)
+do not apply to this table. For example, `spectrum_reference`, `ion_mobility_value`,
+`ion_mobility_type`, `position_x`, `position_y` and `position_z` are not defined for this
+table. A term or value that has no defined column can be recorded in the
+[`parameters` list](../layouts/metadata-tables.md#the-parameters-list) or in an `opt_`
+column with a [column mapping](../layouts/metadata-tables.md#column-mapping).
 
 - **`source_index`** (uint64) - the spectrum this scan belongs to (foreign key).
 - **`scan_index`** (uint64) - the ascending 0-based index, incrementing by 1 per

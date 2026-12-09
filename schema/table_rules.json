@@ -205,6 +205,32 @@
     },
 
     {
+      "id": "chromatogram_precursor_selectedion_must",
+      "scope_path": "/chromatogram/precursor/selected_ions[]",
+      "cv_element_path": "/chromatogram/precursor/selected_ions[]/parameters[]/accession",
+      "requirement_level": "MUST",
+      "cv_terms_combination_logic": "AND",
+      "cv_terms": [
+        { "cv_identifier_ref": "MS", "term_accession": "MS:1000455", "term_name": "ion selection attribute",
+          "use_term": false, "allow_children": true, "is_repeatable": true }
+      ]
+    },
+
+    {
+      "id": "chromatogram_precursor_activation_may",
+      "scope_path": "/chromatogram/precursor/activation",
+      "cv_element_path": "/chromatogram/precursor/activation/parameters[]/accession",
+      "requirement_level": "MAY",
+      "cv_terms_combination_logic": "OR",
+      "cv_terms": [
+        { "cv_identifier_ref": "MS", "term_accession": "MS:1000044", "term_name": "dissociation method",
+          "use_term": true, "allow_children": true, "is_repeatable": true },
+        { "cv_identifier_ref": "MS", "term_accession": "MS:1000510", "term_name": "precursor activation attribute",
+          "use_term": false, "allow_children": true, "is_repeatable": true }
+      ]
+    },
+
+    {
       "id": "chromatogram_product_isolationwindow_may",
       "scope_path": "/chromatogram/product/isolation_window",
       "cv_element_path": "/chromatogram/product/isolation_window/parameters[]/accession",
